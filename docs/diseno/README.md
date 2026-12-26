@@ -1,0 +1,27 @@
+# Documentos de diseño
+
+Juego de móvil de gestión: llevas una herrería, fabricas equipo y mandas expediciones a la dungeon.
+
+| Documento | Qué contiene |
+|---|---|
+| [concepto.md](concepto.md) | Qué es el juego y qué no es |
+| [bucle-principal.md](bucle-principal.md) | Qué hace el jugador y por qué quiere repetirlo |
+| [fabricacion.md](fabricacion.md) | Materiales, armas, armaduras, herramientas y mejoras |
+| [expediciones.md](expediciones.md) | Preparación, resultado y botín |
+| [prototipo.md](prototipo.md) | Alcance de la primera fase |
+| [preguntas.md](preguntas.md) | Lo que falta por decidir, por orden de importancia |
+| [ideas.md](ideas.md) | Ideas nuevas sin colocar e ideas aplazadas |
+
+## Estados
+
+- **Decidido**: lo ha dicho Sergio. Lleva fecha.
+- **Propuesta**: sugerencia de Claude, sin aprobar.
+- **Aplazado**: idea válida que no se trabaja ahora.
+
+Las dudas sin resolver van en [preguntas.md](preguntas.md).
+
+## Cómo se añade una idea
+
+1. Si no tiene sitio claro, entra en [ideas.md](ideas.md) con una frase.
+2. Cuando se decide, pasa al documento de su tema con la fecha, y se borra de `ideas.md` o `preguntas.md`.
+3. Cada idea vive en un solo documento. Los demás la enlazan.
