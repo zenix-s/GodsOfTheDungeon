@@ -13,5 +13,5 @@
 6. **¿Cuánto dura una expedición?** Puede resolverse al momento, por turnos o en tiempo real con el móvil apagado. Afecta a todo el ritmo del juego.
 7. **¿Quién va en las expediciones?** Aventureros con nombre y habilidades, o un grupo anónimo al que solo define su equipo.
 8. **¿Para qué sirven las herramientas?** Podrían determinar qué materiales se pueden recoger.
-9. **¿El juego tiene final?**
+9. **¿Qué significa conquistar la dungeon?** Vencer a un jefe final, dominarla zona a zona o llegar al fondo. También decide si el juego termina ahí o sigue con otra dungeon.
 10. **¿Se quiere ganar dinero con él?** Condiciona las esperas y la economía, así que conviene saberlo antes de equilibrar.

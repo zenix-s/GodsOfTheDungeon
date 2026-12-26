@@ -1,12 +1,17 @@
 # Concepto
 
-## Decidido (2026-12-25)
+## La idea
 
-- Es un juego de **móvil**.
-- Es de **gestión**, no de acción: el jugador no controla a un personaje dentro de la dungeon.
-- El jugador lleva una **herrería** donde fabrica armas, armaduras y herramientas.
-- Usa sus recursos para mandar **expediciones** a la dungeon.
-- Las expediciones vuelven con **materiales** para fabricar mejor equipo y mandar expediciones mejor preparadas.
+Forjas equipamiento para explorar y conquistar una dungeon.
+
+Llevas una herrería. Con tus materiales fabricas armas, armaduras y herramientas, y con ellas equipas a las expediciones que mandas a la dungeon. Las expediciones vuelven con materiales, que te permiten forjar mejor equipo y mandar otras mejor preparadas, hasta conquistarla.
+
+## Decidido
+
+- Es un juego de **móvil** (2026-12-25).
+- Es de **gestión**, no de acción: el jugador no controla a un personaje dentro de la dungeon (2026-12-25).
+- El centro del juego es la **herrería** (2026-12-25).
+- El objetivo es **explorar y conquistar una dungeon** (2026-12-26).
 
 ## Propuesta: la frase que guía el diseño
 

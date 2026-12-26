@@ -32,4 +32,4 @@ Lo que falta es la **decisión**. Tal como está, la jugada correcta siempre es 
 
 - **Corto plazo:** saber si acertó con la preparación.
 - **Medio plazo:** conseguir el material que falta para una pieza concreta.
-- **Largo plazo:** llegar a zonas que antes eran imposibles.
+- **Largo plazo:** avanzar por zonas que antes eran imposibles hasta conquistar la dungeon.
