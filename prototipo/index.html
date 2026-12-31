@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prototipo de la forja</title>
+<meta name="claude:search" content="Prototipo jugable de una herrería para móvil, en español. Se elige forma, metal y material especial, se calienta la pieza manteniendo pulsado, se golpea con el martillo a tiempo y sale una espada o una maza con su calidad y su daño. Taller ilustrado de ladrillo rojo con fuego y yunque. Juego de forjar armas, minijuego de herrero.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>La forja</h1>
+  <button type="button" id="sonido"></button>
+  <button type="button" id="verArmeria">Armería (<span id="cuenta">0</span>)</button>
+</header>
+<canvas id="escena" role="img" aria-label="Taller con el fuego, el yunque y el arma"></canvas>
+<main id="taller">
+  <section data-panel="elegir">
+    <p id="previa"></p>
+    <h2>Forma</h2><div class="dos" id="formas"></div>
+    <h2>Metal</h2><div class="dos" id="metales"></div>
+    <h2>Material especial</h2><div class="cuatro" id="especiales"></div>
+    <div class="pie">
+      <p id="gasto"></p>
+      <button type="button" class="principal" id="reponer" hidden>Reponer materiales de prueba</button>
+      <div class="acciones">
+        <button type="button" class="principal" id="empezar">Forjarla yo</button>
+        <button type="button" class="segundo" id="aprendiz">Que la haga el aprendiz</button>
+      </div>
+    </div>
+  </section>
+  <section data-panel="calentar" hidden>
+    <h2 class="paso">Calienta el metal</h2>
+    <div id="medidor"><i id="zona"></i><b id="aguja"></b></div>
+    <p id="avisoCalor" aria-live="polite"></p>
+    <button type="button" class="principal grande" id="fuelle">Mantén para avivar el fuego</button>
+  </section>
+  <section data-panel="golpear" hidden>
+    <h2 class="paso">Dale forma</h2>
+    <div id="golpes"></div>
+    <p id="avisoGolpe" aria-live="polite"></p>
+    <button type="button" class="principal grande" id="martillo">Golpear</button>
+  </section>
+  <section data-panel="templar" hidden><h2 class="paso">Templando la pieza...</h2></section>
+  <section data-panel="resultado" hidden>
+    <p id="calidad"></p>
+    <h2 class="paso" id="nombreArma"></h2>
+    <p id="datosArma"></p>
+    <div id="notas"></div>
+    <div class="acciones">
+      <button type="button" class="principal" id="otra">Diseñar otra</button>
+      <button type="button" class="segundo" id="repetir">Repetir esta</button>
+    </div>
+  </section>
+</main>
+<dialog id="armeria" aria-labelledby="tituloArmeria">
+  <h2 class="paso" id="tituloArmeria">Armería</h2>
+  <ul id="lista"></ul>
+  <button type="button" class="principal" id="cerrar">Volver al taller</button>
+</dialog>
+<script src="contenido.js"></script>
+<script src="reglas.js"></script>
+<script src="escena.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
