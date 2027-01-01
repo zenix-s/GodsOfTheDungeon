@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prototipo de la forja</title>
+<meta name="claude:search" content="Prototipo jugable de un idle de herrería para móvil, en español. Tu personaje farmea solo en la zona de la dungeon que eliges y trae materiales, y al vencer al gólem se abre otra zona. Se juntan componentes con cantidades en la hoja, el mango y el núcleo de una espada, el rango del material decide qué efectos da y el tier del núcleo cuánta cantidad. Las armas se mejoran o se desmontan con riesgo de fallo, y los núcleos se fusionan con recetas. Taller de ladrillo rojo y cuevas ilustradas. Juego idle incremental de fabricación.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>La forja</h1>
+  <button type="button" id="sonido"></button>
+</header>
+<canvas id="cueva" role="img" aria-label="Tu personaje peleando en la dungeon"></canvas>
+<canvas id="escena" hidden role="img" aria-label="El arma que estás montando, sobre el yunque"></canvas>
+<main>
+  <section data-panel="dungeon"></section>
+  <section data-panel="forja" hidden>
+    <h2 class="titulo" id="nombre"></h2>
+    <div class="resumen"><b id="dano"></b><ul class="efectos" id="efectos"></ul></div>
+    <p id="tier"></p>
+    <div id="partes"></div>
+    <p id="pista"></p>
+    <div class="estante" id="estante"></div>
+    <div class="pie"><button type="button" class="principal" id="forjar"></button></div>
+  </section>
+  <section data-panel="armas" hidden>
+    <h2 class="titulo">Tus armas</h2>
+    <ul class="filas" id="listaArmas"></ul>
+  </section>
+  <section data-panel="nucleos" hidden>
+    <h2 class="titulo">Fusionar núcleos</h2>
+    <p>Con la receta, varios núcleos iguales dan uno del tier siguiente. A más tier, más daño y más efecto en toda el arma.</p>
+    <ul class="filas" id="listaRecetas"></ul>
+  </section>
+</main>
+<nav>
+  <button type="button" data-pestana="dungeon">Dungeon</button>
+  <button type="button" data-pestana="forja">Forja</button>
+  <button type="button" data-pestana="armas">Armas (<span id="cuantas">0</span>)</button>
+  <button type="button" data-pestana="nucleos">Núcleos</button>
+</nav>
+<p id="aviso" role="status"></p>
+<dialog id="ficha" aria-labelledby="fichaTitulo">
+  <canvas id="fichaDibujo"></canvas>
+  <h2 class="titulo" id="fichaTitulo"></h2>
+  <div class="resumen" id="fichaResumen"><b id="fichaDano"></b><ul class="efectos" id="fichaEfectos"></ul></div>
+  <p class="centro" id="fichaRitmo"></p>
+  <div id="fichaCuerpo"></div>
+</dialog>
+<dialog id="informe" aria-labelledby="informeTitulo">
+  <h2 class="titulo" id="informeTitulo"></h2>
+  <div id="informeCuerpo"></div>
+</dialog>
+<script src="contenido.js"></script>
+<script src="reglas.js"></script>
+<script src="combate.js"></script>
+<script src="dungeon.js"></script>
+<script src="escena.js"></script>
+<script src="escena-dungeon.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
