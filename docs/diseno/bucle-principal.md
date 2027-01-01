@@ -1,37 +1,42 @@
 # Bucle principal
 
-## Decidido (2026-12-25)
+## Decidido
 
-Materiales → fabricar o mejorar equipo → mandar una expedición → volver con materiales mejores → repetir.
+- Es un juego **idle incremental** (2027-01-01).
+- El bucle (2027-01-01): farmeo continuo en la zona elegida → materiales → fabricar o mejorar equipo → vencer al boss → farmear en una zona de más nivel → repetir.
 
-El crafteo por partes (2027-01-01) ya aporta una decisión: qué material va en la hoja, el mango y el núcleo. Está en [fabricacion.md](fabricacion.md).
+## Qué funciona y qué puede fallar
 
-## Qué funciona y qué falta
+Funciona porque siempre está pasando algo, aunque no se mire, y el boss da una meta concreta a cada tramo. Resuelve la espera: el jugador nunca aguarda a que vuelva una expedición.
 
-Funciona porque cada vuelta alimenta la siguiente y se entiende sin tutorial. También encaja con sesiones cortas de móvil.
+Puede fallar por tres sitios:
 
-Lo que falta es la **decisión**. Elegir materiales solo es una decisión si la mejor mezcla cambia según la situación. Si no, la jugada correcta siempre es fabricar lo mejor que se pueda. Eso es una rutina, y cansa cuando dejan de impresionar los números.
+- **Que la herrería estorbe.** En un idle los materiales llegan sin parar. Si cada arma exige muchos toques, forjar pasa de ser el centro a ser una tarea pendiente.
+- **Que esperar sea siempre la mejor jugada.** Si todo se consigue con tiempo, no hace falta pensar qué forjar.
+- **Que los materiales dejen de escasear.** Con ingresos infinitos, perder un arma solo duele si es cara para la zona en la que se está.
 
-## Propuesta: de dónde sale la decisión
+## Propuesta: dos ritmos
 
-| Opción | Qué piensa el jugador | A favor | En contra |
-|---|---|---|---|
-| **A. Preparar cada expedición** | «En esta cueva hay fuego, ¿qué les fabrico?» | Une la herrería con la dungeon; pocas piezas de equipo dan muchas situaciones | Si la respuesta es obvia, se convierte en emparejar colores |
-| **B. Diseñar el arma** | «¿Y si mezclo estos dos materiales?» | Da apego a cada pieza y ganas de experimentar | Cuesta más equilibrarla y explicarla en una pantalla pequeña |
-| **C. Llevar el taller** | «¿Qué hago primero con el tiempo que tengo?» | Ritmo claro y fácil de ampliar | Tiende a temporizadores y esperas, y la dungeon pasa a ser un adorno |
+| Ritmo | Qué hace el jugador | Dónde está la decisión |
+|---|---|---|
+| **Pasivo** | Nada: el grupo farmea | En qué zona ponerlo |
+| **Activo** | Forja, mejora y se enfrenta a bosses | Qué mezcla sirve para este boss y cuándo arriesgar una mejora |
 
-**Recomendación: A y B juntas.** El crafteo decidido es la base de B, y las amenazas de A dan un motivo para cambiar de mezcla. Los materiales deben escasear: gastar el bueno hoy significa no tenerlo para la expedición siguiente. Sigue sin decidir.
+Lo pasivo alimenta a lo activo. La fuerza abre camino, pero la mezcla correcta ahorra mucho tiempo: esa es la recompensa por pensar. Los detalles de zonas y bosses están en [dungeon.md](dungeon.md).
 
-## Propuesta: una sesión de tres minutos con la opción A
+## Propuesta: una sesión de tres minutos
 
-1. Vuelve una expedición. El jugador ve qué ha traído y qué falló.
-2. Mira las expediciones disponibles y las amenazas de cada una.
-3. Elige una y decide en qué gasta los materiales: fabricar algo nuevo o mejorar lo que tiene.
-4. Equipa al grupo y lo envía.
-5. Se queda con un motivo para volver: el resultado, o un material que le falta para algo que ya ha visto.
+1. El jugador abre el juego y recoge lo farmeado.
+2. Forja o mejora con lo nuevo.
+3. Se enfrenta al boss, o ve qué le falta para vencerlo.
+4. Elige la zona que le da ese material y cierra el juego.
+
+## Propuesta: automatizar lo que ya se domina
+
+A medida que se avanza se desbloquean ayudas para lo repetitivo: repetir la última receta, desmontar armas viejas en lote o fusionar núcleos sueltos. Los bosses, las mejoras arriesgadas y las mezclas nuevas siguen siendo manuales, porque ahí está el juego.
 
 ## Propuesta: por qué repetir
 
-- **Corto plazo:** saber si acertó con la preparación.
-- **Medio plazo:** conseguir el material que falta para una pieza concreta, o la receta para fusionar un núcleo.
-- **Largo plazo:** avanzar por zonas que antes eran imposibles hasta conquistar la dungeon.
+- **Corto plazo:** probar una mezcla contra el boss.
+- **Medio plazo:** abrir la zona siguiente y su material.
+- **Largo plazo:** conquistar la dungeon.

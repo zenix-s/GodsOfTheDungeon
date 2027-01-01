@@ -1,6 +1,6 @@
 # Documentos de diseño
 
-Juego de móvil de gestión: llevas una herrería, fabricas equipo y mandas expediciones a la dungeon.
+Juego de móvil idle incremental: llevas una herrería, fabricas equipo y con él se farmea y se conquista una dungeon.
 
 | Documento | Qué contiene |
 |---|---|
@@ -9,7 +9,7 @@ Juego de móvil de gestión: llevas una herrería, fabricas equipo y mandas expe
 | [fabricacion.md](fabricacion.md) | Partes del arma, materiales, mejorar, desmontar y fusionar núcleos |
 | [encantamientos.md](encantamientos.md) | Huecos, protección, cargas y precio |
 | [progresion.md](progresion.md) | Inicio, midgame y endgame, y qué se desbloquea en cada etapa |
-| [expediciones.md](expediciones.md) | Preparación, resultado y botín |
+| [dungeon.md](dungeon.md) | Zonas, farmeo continuo y bosses |
 | [prototipo.md](prototipo.md) | Alcance de la primera fase |
 | [preguntas.md](preguntas.md) | Lo que falta por decidir, por orden de importancia |
 | [ideas.md](ideas.md) | Ideas nuevas sin colocar e ideas aplazadas o descartadas |

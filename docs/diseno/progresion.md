@@ -16,6 +16,10 @@ Puede fallar por tres sitios:
 - **Que una mala racha haga dejar el juego.** Perder mucho tiempo por azar, y sin nada a cambio, es el momento más probable de abandono.
 - **Que las armas de usar y tirar den trabajo.** Desmontar veinte espadas una a una en el móvil cansa.
 
+## Propuesta: el boss marca la etapa
+
+Las etapas no van por tiempo jugado, sino por los bosses vencidos. Cada uno abre una zona y, en algunos casos, una mecánica nueva: fusionar, encantar o un grupo más.
+
 ## Propuesta: el tier del núcleo marca cuánto se puede mejorar
 
 | Etapa | Núcleo | Mejora máxima | Qué se aprende |
@@ -34,4 +38,4 @@ Alternativa: pérdida completa. La tensión es mayor, a cambio de más abandonos
 
 ## Propuesta: desmontar varias a la vez
 
-Seleccionar varias armas de tier 1 y desmontarlas juntas, con un resumen de lo recuperado.
+Seleccionar varias armas de tier 1 y desmontarlas juntas, con un resumen de lo recuperado. Es la primera de las ayudas descritas en [bucle-principal.md](bucle-principal.md).
