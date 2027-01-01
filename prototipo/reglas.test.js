@@ -1,4 +1,4 @@
-// node --test prototipo/
+// node --test prototipo/reglas.test.js
 const test = require('node:test');
 const assert = require('node:assert');
 const { contenido: C } = require('./contenido.js');
