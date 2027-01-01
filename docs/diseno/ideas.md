@@ -13,3 +13,9 @@ Un modo aparte en el que el jugador mueve a un personaje por la dungeon, los ene
 - **A favor:** el equipo fabricado se nota en las manos.
 - **En contra:** es casi un segundo juego, con animaciones, controles táctiles y equilibrio propios.
 - **Cuándo retomarlo:** cuando el bucle de la herrería funcione por sí solo.
+
+## Descartadas
+
+### Forja activa con minijuego (2027-01-01)
+
+Calentar el metal y golpear a tiempo para decidir la calidad del arma. La propuso Claude en la primera versión del prototipo. Sergio prefiere juntar componentes.

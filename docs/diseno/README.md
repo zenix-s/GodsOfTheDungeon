@@ -6,17 +6,18 @@ Juego de móvil de gestión: llevas una herrería, fabricas equipo y mandas expe
 |---|---|
 | [concepto.md](concepto.md) | Qué es el juego y qué no es |
 | [bucle-principal.md](bucle-principal.md) | Qué hace el jugador y por qué quiere repetirlo |
-| [fabricacion.md](fabricacion.md) | Materiales, armas, armaduras, herramientas y mejoras |
+| [fabricacion.md](fabricacion.md) | Partes del arma, materiales, mejorar, desmontar y fusionar núcleos |
 | [expediciones.md](expediciones.md) | Preparación, resultado y botín |
 | [prototipo.md](prototipo.md) | Alcance de la primera fase |
 | [preguntas.md](preguntas.md) | Lo que falta por decidir, por orden de importancia |
-| [ideas.md](ideas.md) | Ideas nuevas sin colocar e ideas aplazadas |
+| [ideas.md](ideas.md) | Ideas nuevas sin colocar e ideas aplazadas o descartadas |
 
 ## Estados
 
 - **Decidido**: lo ha dicho Sergio. Lleva fecha.
 - **Propuesta**: sugerencia de Claude, sin aprobar.
 - **Aplazado**: idea válida que no se trabaja ahora.
+- **Descartado**: se probó o se pensó, y Sergio no la quiere. Se conserva el motivo.
 
 Las dudas sin resolver van en [preguntas.md](preguntas.md).
 

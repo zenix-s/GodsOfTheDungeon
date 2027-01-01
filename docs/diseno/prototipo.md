@@ -1,12 +1,14 @@
 # Prototipo
 
-## Decidido (2026-12-25)
+## Decidido
 
-- **No se empieza hasta que Sergio lo diga.**
-- La primera fase es solo esto: hay unos materiales y con ellos se fabrican, mejoran o editan armas y armaduras.
-- Simple, rápido y conciso.
-- Se hará en HTML, con la skill de Omarchy para crear juegos. Falta comprobar su nombre y que esté instalada.
-- Si el juego sigue adelante, después se valorará Godot sin C#.
+- La primera fase es solo esto: hay unos materiales y con ellos se fabrican, mejoran o editan armas y armaduras (2026-12-25).
+- Simple, rápido y conciso (2026-12-25).
+- Se hace en HTML. Si el juego sigue adelante, después se valorará Godot sin C# (2026-12-25).
+- Se empieza por **fabricar el arma** (2026-12-31).
+- La forja funciona por componentes, sin minijuego (2027-01-01). Las reglas están en [fabricacion.md](fabricacion.md).
+
+El código está en el [PR 2](https://github.com/zenix-s/GodsOfTheDungeon/pull/2). Sergio pensaba usar la skill de Omarchy para crear juegos; el prototipo actual no la usa.
 
 ## Qué puede demostrar esta fase, y qué no
 
@@ -21,14 +23,15 @@ El segundo amplía el alcance decidido, así que solo entra si Sergio lo aprueba
 
 ## Propuesta: contenido inicial
 
-- 2 materiales base y 3 especiales.
-- 2 armas y 2 armaduras.
-- 1 nivel de mejora por pieza.
+- 1 tipo de arma, la espada, con hoja, mango y núcleo.
+- 4 materiales que sirvan para cualquier parte.
+- 2 calidades de núcleo y 1 receta de fusión.
+- Mejorar y desmontar.
 
 ## Propuesta: arquitectura
 
 - **Reglas separadas de la pantalla.** Fabricar y mejorar son funciones que no conocen el HTML. Aunque el prototipo se tire, las reglas se pueden trasladar a Godot.
-- **Contenido como datos.** Materiales y formas van en una tabla, y una pieza se compone de ellos. Una clase por arma obligaría a programar cada vez que se añade una.
+- **Contenido como datos.** El efecto de cada material en cada parte va en una tabla, y un arma es la composición de sus tres partes. Una clase por arma obligaría a programar cada vez que se añade una.
 - Nada más por ahora: más capas en un prototipo desechable solo lo retrasan.
 
 ## Propuesta: cuándo darlo por bueno

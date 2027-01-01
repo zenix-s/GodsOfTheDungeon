@@ -4,11 +4,13 @@
 
 Materiales → fabricar o mejorar equipo → mandar una expedición → volver con materiales mejores → repetir.
 
+El crafteo por partes (2027-01-01) ya aporta una decisión: qué material va en la hoja, el mango y el núcleo. Está en [fabricacion.md](fabricacion.md).
+
 ## Qué funciona y qué falta
 
 Funciona porque cada vuelta alimenta la siguiente y se entiende sin tutorial. También encaja con sesiones cortas de móvil.
 
-Lo que falta es la **decisión**. Tal como está, la jugada correcta siempre es fabricar lo mejor que permitan los materiales. Eso es una rutina, y cansa cuando dejan de impresionar los números.
+Lo que falta es la **decisión**. Elegir materiales solo es una decisión si la mejor mezcla cambia según la situación. Si no, la jugada correcta siempre es fabricar lo mejor que se pueda. Eso es una rutina, y cansa cuando dejan de impresionar los números.
 
 ## Propuesta: de dónde sale la decisión
 
@@ -18,7 +20,7 @@ Lo que falta es la **decisión**. Tal como está, la jugada correcta siempre es 
 | **B. Diseñar el arma** | «¿Y si mezclo estos dos materiales?» | Da apego a cada pieza y ganas de experimentar | Cuesta más equilibrarla y explicarla en una pantalla pequeña |
 | **C. Llevar el taller** | «¿Qué hago primero con el tiempo que tengo?» | Ritmo claro y fácil de ampliar | Tiende a temporizadores y esperas, y la dungeon pasa a ser un adorno |
 
-**Recomendación: A.** Para que no sea emparejar colores, los materiales deben escasear: gastar el bueno hoy significa no tenerlo para la expedición siguiente. B se puede añadir después encima de A; al revés cuesta más.
+**Recomendación: A y B juntas.** El crafteo decidido es la base de B, y las amenazas de A dan un motivo para cambiar de mezcla. Los materiales deben escasear: gastar el bueno hoy significa no tenerlo para la expedición siguiente. Sigue sin decidir.
 
 ## Propuesta: una sesión de tres minutos con la opción A
 
@@ -31,5 +33,5 @@ Lo que falta es la **decisión**. Tal como está, la jugada correcta siempre es 
 ## Propuesta: por qué repetir
 
 - **Corto plazo:** saber si acertó con la preparación.
-- **Medio plazo:** conseguir el material que falta para una pieza concreta.
+- **Medio plazo:** conseguir el material que falta para una pieza concreta, o la receta para fusionar un núcleo.
 - **Largo plazo:** avanzar por zonas que antes eran imposibles hasta conquistar la dungeon.
