@@ -19,6 +19,9 @@
 
 - Fabricarla, mejorarla o desmontarla.
 - Desmontarla devuelve cierta cantidad de materiales, el núcleo o ambas cosas.
+- Mejorar y desmontar tienen **probabilidad de fallo**.
+- Cada fallo al mejorar **desgasta el núcleo**. Cuanto más desgastado está, más probable es la pérdida al desmontar.
+- Al **tercer fallo** mejorando, el arma se desmonta.
 - Los núcleos se fusionan en otros de mayor calidad (tier), si se tiene la receta.
 - Las armas sirven para avanzar por la dungeon.
 
@@ -30,11 +33,14 @@
 
 Funciona porque cada pieza responde a una pregunta distinta, qué hace el arma y con cuánta fuerza, y eso se explica en una frase. También da sentido a fusionar: un núcleo mejor sube el arma entera.
 
-Puede fallar por tres sitios:
+El riesgo al mejorar añade la pregunta «¿lo intento otra vez o me planto?», que es una decisión de verdad y no necesita pantallas nuevas.
+
+Puede fallar por cuatro sitios:
 
 - **Que el rango alto siempre gane.** Si da lo mismo que el bajo y además veneno, los materiales de rango bajo dejan de servir en cuanto aparece otro mejor.
 - **Que solo importe el núcleo.** Como lo multiplica todo, lo lógico sería guardar los materiales hasta tener el mejor núcleo. Hace falta que los núcleos se recuperen y que fabricar con uno bajo compense.
-- **Que desmontar salga gratis.** Si devuelve todo, los materiales dejan de escasear y elegir no cuesta nada.
+- **Que experimentar dé miedo.** Si desmontar suele salir mal, el jugador guarda los materiales buenos y repite lo conocido. Un arma sin fallos debería poder desmontarse con poco riesgo.
+- **Que el azar parezca injusto.** Las probabilidades y los fallos acumulados tienen que verse antes de confirmar.
 
 ## Propuesta: la fuerza del núcleo se reparte
 
@@ -74,12 +80,37 @@ La misma mezcla da siempre lo mismo. La primera vez que se usa un material en un
 - **A favor:** hay sorpresa al experimentar y se puede planificar después.
 - **En contra:** cuando se conoce todo, o se consulta en internet, la sorpresa se acaba.
 
-## Propuesta: desmontar y fusionar
+## Propuesta: números para mejorar
 
-- Desmontar devuelve la mitad de los materiales, redondeando hacia abajo, y siempre el núcleo.
-- Fusionar gasta tres núcleos del mismo tier y da uno del siguiente.
-- Las recetas de fusión se consiguen en la dungeon, lo que da otro motivo para avanzar.
+Cada mejora añade fuerza al arma y gasta materiales, salga bien o mal. Los fallos se acumulan en el arma y no se borran al acertar.
 
-## Propuesta: mejorar
+| Mejora | Probabilidad de éxito | Llegar hasta aquí sin perder el arma |
+|---|---|---|
+| +1 | 80 % | 99 % |
+| +2 | 60 % | 90 % |
+| +3 | 40 % | 61 % |
 
-Mejorar cambia el núcleo del arma por otro de tier más alto, y el anterior se recupera. Sube toda el arma sin añadir reglas nuevas, y conserva su identidad. Para cambiar de material, se desmonta.
+La última columna está calculada contando que el tercer fallo desmonta el arma. Un +1 es casi seguro y un +3 es una apuesta. Alternativa: que solo cuenten tres fallos **seguidos**. Es más amable, pero cada acierto borra el riesgo y plantarse deja de tener sentido.
+
+## Propuesta: números para desmontar
+
+Fallar al desmontar significa **perder el núcleo**. La mitad de los materiales vuelve siempre, redondeando hacia abajo.
+
+| Fallos del arma | Probabilidad de perder el núcleo |
+|---|---|
+| 0 | 10 % |
+| 1 | 30 % |
+| 2 | 60 % |
+| 3 (se desmonta sola) | 80 % |
+
+- **A favor:** probar mezclas cuesta poco, y el peligro viene de haber forzado el arma.
+- **Alternativa más dura:** perder también los materiales. Da más tensión, pero un solo mal resultado deja al jugador sin nada con lo que seguir.
+
+## Propuesta: el desgaste se queda en el núcleo
+
+Un núcleo recuperado conserva su desgaste, así que usarlo en otra arma hereda el riesgo. Al fusionarlo desaparece: los núcleos gastados tienen una salida y fusionar gana otro uso.
+
+## Propuesta: fusionar
+
+- Fusionar gasta tres núcleos del mismo tier y da uno del siguiente, sin riesgo. Ya hay azar en mejorar y en desmontar.
+- Las recetas se consiguen en la dungeon, lo que da otro motivo para avanzar.
