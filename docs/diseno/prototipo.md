@@ -45,8 +45,9 @@ Hecho el 2027-01-01 en el PR 2. Son elecciones de Claude para poder probarlo, **
 
 Lo que enseñan las simulaciones:
 
-- Preparando hueso, el gólem cae en unos 6,5 minutos de mediana. Cumple el objetivo.
-- Usando solo hierro, a menudo no cae ni en 2 horas. **No cumple** la idea de que la fuerza bruta también acabe funcionando.
+- Preparando hueso, el gólem cae en 6,5 minutos de mediana. El 80 % central de las partidas está entre 3 y 11,5.
+- Usando solo hierro cae siempre, en 9,5 minutos de mediana. El 80 % central está entre 5,3 y 17,8. La fuerza bruta funciona y llega más tarde, como se buscaba.
+- La diferencia entre ambas es pequeña, porque lo que más tarda es juntar tres núcleos ígneos. Si al jugar no se nota la ventaja de elegir bien, hay que ajustar eso.
 - En 8 horas con el juego cerrado salen miles de materiales, y una espada cuesta 5. Los costes tendrán que crecer por zona, o perder un arma no dolerá.
 
 ## Propuesta: dos añadidos pequeños
