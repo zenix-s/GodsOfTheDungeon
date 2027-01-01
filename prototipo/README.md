@@ -1,14 +1,16 @@
-# Prototipo: fabricar un arma
+# Prototipo: la forja
 
 Abre `index.html` en el navegador. No hay nada que instalar ni compilar.
 
+Se juntan componentes en la hoja, el mango y el núcleo de una espada. Las armas se mejoran o se desmontan, y los núcleos se fusionan si se tiene la receta. «Botín de prueba» hace de expedición: da materiales, núcleos y la siguiente receta.
+
 | Archivo | Responsabilidad |
 |---|---|
-| `contenido.js` | Formas, metales, especiales y calidades, como datos |
-| `reglas.js` | Fabricar, puntuar y gastar. Funciones puras, trasladables a otro motor |
+| `contenido.js` | Materiales, núcleos, recetas y ajustes (huecos, coste de mejora, parte recuperada), como datos |
+| `reglas.js` | Forjar, mejorar, desmontar y fusionar. Funciones puras `(estado, orden) -> estado`, trasladables a otro motor |
 | `escena.js` | Dibujo del taller y de las armas |
-| `juego.js` | Fases de la fabricación, controles y guardado local |
+| `juego.js` | Pantallas, controles y guardado local |
 
 Pruebas de las reglas: `node --test prototipo/`
 
-Fuera de esta versión: armaduras, mejorar, editar y expediciones.
+Fuera de esta versión: armaduras, otras armas y expediciones.

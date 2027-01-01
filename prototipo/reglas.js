@@ -1,58 +1,136 @@
-// Reglas de fabricación. Funciones puras: no conocen el HTML ni guardan estado.
+// Reglas de la forja. Funciones puras: reciben el estado y devuelven uno nuevo, sin conocer el HTML.
+// estado: {materiales, nucleos: {'igneo:comun': n}, recetas: [id], armas: [arma], siguienteId}
+// arma:   {id, hoja: {material: n}, mango: {material: n}, nucleo: 'igneo:comun', mejoras, gastado: {material: n}}
 (function (raiz) {
   const Forja = (raiz.Forja = raiz.Forja || {});
   const C = Forja.contenido || require('./contenido.js').contenido;
-  const limitar = x => Math.max(0, Math.min(1, x));
+  const A = C.ajustes;
 
-  function coste({ forma, metal, especial }) {
-    const c = { [metal]: C.formas[forma].coste };
-    if (especial !== 'ninguno') c[especial] = 1;
-    return c;
+  const total = cosas => Object.values(cosas).reduce((a, b) => a + b, 0);
+  function sumar(a, b, signo = 1) {
+    const r = { ...a };
+    for (const [id, n] of Object.entries(b)) {
+      r[id] = (r[id] || 0) + signo * n;
+      if (r[id] < 0) throw new Error(`Falta ${id}`);
+    }
+    return r;
+  }
+  const exigir = (ok, motivo) => { if (!ok) throw new Error(motivo); };
+  const buscar = (estado, id) => {
+    const arma = estado.armas.find(a => a.id === id);
+    exigir(arma, 'Esa arma no existe');
+    return arma;
+  };
+  const partirNucleo = clave => { const [tipo, calidad] = clave.split(':'); return { tipo, calidad }; };
+
+  const estadoInicial = () => ({ ...structuredClone(C.inicial), armas: [], siguienteId: 1 });
+
+  // Admite un plano a medias, para poder enseñar el resultado mientras se eligen los componentes.
+  function calcular({ hoja, mango, nucleo }) {
+    const efectos = {};
+    const anadir = (nombre, n) => { if (nombre) efectos[nombre] = (efectos[nombre] || 0) + n; };
+    let dano = total(hoja) ? A.danoBase : 0;
+    for (const [id, n] of Object.entries(hoja)) { dano += C.materiales[id].dano * n; anadir(C.materiales[id].hoja, n); }
+    const principal = Object.entries(efectos).sort((a, b) => b[1] - a[1])[0];
+    for (const [id, n] of Object.entries(mango)) anadir(C.materiales[id].mango, n);
+    let nombre = 'Espada' + (principal ? ' ' + C.apodos[principal[0]] : '');
+    if (nucleo) {
+      const { tipo, calidad } = partirNucleo(nucleo), q = C.calidades[calidad];
+      dano = Math.round(dano * q.factor);
+      anadir(C.nucleos[tipo].efecto, q.nivel);
+      nombre += ' ' + C.nucleos[tipo].apellido;
+    }
+    return { nombre, dano, efectos };
   }
 
-  function falta(inventario, diseno) {
-    return Object.entries(coste(diseno))
-      .filter(([id, n]) => (inventario[id] || 0) < n)
-      .map(([id, n]) => ({ id, cantidad: n - (inventario[id] || 0) }));
+  // Devuelve la primera pega del plano, o null si se puede forjar.
+  function pega(estado, { hoja, mango, nucleo }) {
+    if (!total(hoja)) return 'Pon algo en la hoja';
+    if (!total(mango)) return 'Pon algo en el mango';
+    if (!nucleo) return 'Elige un núcleo';
+    if (total(hoja) > A.huecos.hoja || total(mango) > A.huecos.mango) return 'No caben tantos componentes';
+    if (Object.entries(sumar(hoja, mango)).some(([id, n]) => (estado.materiales[id] || 0) < n)) return 'Faltan materiales';
+    if (!estado.nucleos[nucleo]) return 'No te queda ese núcleo';
+    return null;
   }
 
-  function gastar(inventario, diseno) {
-    if (falta(inventario, diseno).length) throw new Error('Faltan materiales');
-    const resto = { ...inventario };
-    for (const [id, n] of Object.entries(coste(diseno))) resto[id] -= n;
-    return resto;
-  }
-
-  // 1 dentro de la zona del metal; baja hasta 0 al alejarse.
-  function puntuarCalor(calor, metal) {
-    const [min, max] = C.metales[metal].zona;
-    return limitar(1 - Math.max(min - calor, calor - max, 0) / 0.3);
-  }
-
-  // distancia: separación entre martillo y marca (0 a 1). frio: 0 recién sacado, 1 frío.
-  function puntuarGolpe(distancia, frio) {
-    const precision = limitar(1 - Math.max(0, distancia - 0.04) / 0.3);
-    return precision * (1 - 0.5 * limitar(frio));
-  }
-
-  function puntuacionFinal(calor, golpes) {
-    const media = golpes.reduce((a, b) => a + b, 0) / golpes.length;
-    return 0.35 * calor + 0.65 * media;
-  }
-
-  const calidad = puntuacion => C.calidades.find(q => puntuacion >= q.minimo);
-
-  function crearArma(diseno, puntuacion) {
-    const f = C.formas[diseno.forma], m = C.metales[diseno.metal], e = C.especiales[diseno.especial];
-    const q = calidad(puntuacion);
+  function forjar(estado, plano) {
+    const motivo = pega(estado, plano);
+    exigir(!motivo, motivo);
+    const gastado = sumar(plano.hoja, plano.mango);
+    const arma = { id: estado.siguienteId, hoja: { ...plano.hoja }, mango: { ...plano.mango }, nucleo: plano.nucleo, mejoras: 0, gastado };
     return {
-      ...diseno,
-      calidad: q.id,
-      nombre: `${f.nombre} de ${m.nombre.toLowerCase()}${e.apodo ? ' ' + e.apodo : ''}`,
-      dano: Math.round(f.dano * m.potencia * q.factor),
+      ...estado,
+      materiales: sumar(estado.materiales, gastado, -1),
+      nucleos: sumar(estado.nucleos, { [plano.nucleo]: 1 }, -1),
+      armas: [arma, ...estado.armas],
+      siguienteId: estado.siguienteId + 1,
     };
   }
 
-  Forja.reglas = { coste, falta, gastar, puntuarCalor, puntuarGolpe, puntuacionFinal, calidad, crearArma };
+  const costeMejora = arma => (arma.mejoras < A.maxMejoras ? arma.mejoras + 1 : null);
+
+  // Mejorar añade un componente más a la hoja o al mango, por encima de los huecos normales.
+  const conMejora = (arma, parte, material) => ({
+    ...arma,
+    [parte]: sumar(arma[parte], { [material]: 1 }),
+    gastado: sumar(arma.gastado, { [material]: costeMejora(arma) }),
+    mejoras: arma.mejoras + 1,
+  });
+
+  function mejorar(estado, id, parte, material) {
+    const arma = buscar(estado, id), n = costeMejora(arma);
+    exigir(n, 'Ya está al máximo');
+    exigir(parte === 'hoja' || parte === 'mango', 'Solo se mejoran la hoja y el mango');
+    return {
+      ...estado,
+      materiales: sumar(estado.materiales, { [material]: n }, -1),
+      armas: estado.armas.map(a => (a.id === id ? conMejora(a, parte, material) : a)),
+    };
+  }
+
+  // Reparte lo recuperado entre los materiales gastados, empezando por los más abundantes.
+  function recuperar(arma) {
+    const unidades = Object.entries(arma.gastado).sort((a, b) => b[1] - a[1]).flatMap(([id, n]) => Array(n).fill(id));
+    const n = Math.floor(unidades.length * A.recuperado), vuelve = {};
+    for (let i = 0; i < n; i++) { const id = unidades[Math.floor((i * unidades.length) / n)]; vuelve[id] = (vuelve[id] || 0) + 1; }
+    return { materiales: vuelve, nucleo: arma.nucleo };
+  }
+
+  function desmontar(estado, id) {
+    const vuelve = recuperar(buscar(estado, id));
+    return {
+      ...estado,
+      materiales: sumar(estado.materiales, vuelve.materiales),
+      nucleos: sumar(estado.nucleos, { [vuelve.nucleo]: 1 }),
+      armas: estado.armas.filter(a => a.id !== id),
+    };
+  }
+
+  function puedeFusionar(estado, recetaId) {
+    const r = C.recetas[recetaId];
+    return estado.recetas.includes(recetaId) && (estado.nucleos[`${r.nucleo}:${r.de}`] || 0) >= r.cantidad;
+  }
+
+  function fusionar(estado, recetaId) {
+    exigir(puedeFusionar(estado, recetaId), 'Falta la receta o núcleos');
+    const r = C.recetas[recetaId];
+    const nucleos = sumar(estado.nucleos, { [`${r.nucleo}:${r.de}`]: r.cantidad }, -1);
+    return { ...estado, nucleos: sumar(nucleos, { [`${r.nucleo}:${r.a}`]: 1 }) };
+  }
+
+  const recetaPendiente = estado => Object.keys(C.recetas).find(id => !estado.recetas.includes(id));
+
+  function recibirBotin(estado) {
+    const nueva = recetaPendiente(estado);
+    return {
+      ...estado,
+      materiales: sumar(estado.materiales, C.botin.materiales),
+      nucleos: sumar(estado.nucleos, C.botin.nucleos),
+      recetas: nueva ? [...estado.recetas, nueva] : estado.recetas,
+    };
+  }
+
+  Forja.reglas = { total, partirNucleo, estadoInicial, calcular, pega, forjar, costeMejora, conMejora, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, recibirBotin };
   if (typeof module !== 'undefined') module.exports = Forja.reglas;
 })(globalThis);

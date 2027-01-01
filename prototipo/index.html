@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Prototipo de la forja</title>
-<meta name="claude:search" content="Prototipo jugable de una herrería para móvil, en español. Se elige forma, metal y material especial, se calienta la pieza manteniendo pulsado, se golpea con el martillo a tiempo y sale una espada o una maza con su calidad y su daño. Taller ilustrado de ladrillo rojo con fuego y yunque. Juego de forjar armas, minijuego de herrero.">
+<meta name="claude:search" content="Prototipo jugable de una herrería para móvil, en español. Se juntan componentes con cantidades en la hoja, el mango y el núcleo de una espada, y lo que metes decide su daño y sus efectos. Las armas se mejoran o se desmontan, y los núcleos se fusionan con recetas. Taller ilustrado de ladrillo rojo con fuego y yunque. Juego de gestión y fabricación por componentes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@600&display=swap">
 <link rel="stylesheet" href="estilo.css">
@@ -12,52 +12,39 @@
 <header>
   <h1>La forja</h1>
   <button type="button" id="sonido"></button>
-  <button type="button" id="verArmeria">Armería (<span id="cuenta">0</span>)</button>
+  <button type="button" id="botin">Botín de prueba</button>
 </header>
-<canvas id="escena" role="img" aria-label="Taller con el fuego, el yunque y el arma"></canvas>
-<main id="taller">
-  <section data-panel="elegir">
-    <p id="previa"></p>
-    <h2>Forma</h2><div class="dos" id="formas"></div>
-    <h2>Metal</h2><div class="dos" id="metales"></div>
-    <h2>Material especial</h2><div class="cuatro" id="especiales"></div>
-    <div class="pie">
-      <p id="gasto"></p>
-      <button type="button" class="principal" id="reponer" hidden>Reponer materiales de prueba</button>
-      <div class="acciones">
-        <button type="button" class="principal" id="empezar">Forjarla yo</button>
-        <button type="button" class="segundo" id="aprendiz">Que la haga el aprendiz</button>
-      </div>
-    </div>
+<canvas id="escena" role="img" aria-label="El arma que estás montando, sobre el yunque"></canvas>
+<main>
+  <section data-panel="forja">
+    <h2 class="titulo" id="nombre"></h2>
+    <div class="resumen"><b id="dano"></b><ul class="efectos" id="efectos"></ul></div>
+    <div id="partes"></div>
+    <p id="pista"></p>
+    <div class="estante" id="estante"></div>
+    <div class="pie"><button type="button" class="principal" id="forjar"></button></div>
   </section>
-  <section data-panel="calentar" hidden>
-    <h2 class="paso">Calienta el metal</h2>
-    <div id="medidor"><i id="zona"></i><b id="aguja"></b></div>
-    <p id="avisoCalor" aria-live="polite"></p>
-    <button type="button" class="principal grande" id="fuelle">Mantén para avivar el fuego</button>
+  <section data-panel="armas" hidden>
+    <h2 class="titulo">Tus armas</h2>
+    <ul class="filas" id="listaArmas"></ul>
   </section>
-  <section data-panel="golpear" hidden>
-    <h2 class="paso">Dale forma</h2>
-    <div id="golpes"></div>
-    <p id="avisoGolpe" aria-live="polite"></p>
-    <button type="button" class="principal grande" id="martillo">Golpear</button>
-  </section>
-  <section data-panel="templar" hidden><h2 class="paso">Templando la pieza...</h2></section>
-  <section data-panel="resultado" hidden>
-    <p id="calidad"></p>
-    <h2 class="paso" id="nombreArma"></h2>
-    <p id="datosArma"></p>
-    <div id="notas"></div>
-    <div class="acciones">
-      <button type="button" class="principal" id="otra">Diseñar otra</button>
-      <button type="button" class="segundo" id="repetir">Repetir esta</button>
-    </div>
+  <section data-panel="nucleos" hidden>
+    <h2 class="titulo">Fusionar núcleos</h2>
+    <p>Con la receta, varios núcleos iguales dan uno de mayor calidad.</p>
+    <ul class="filas" id="listaRecetas"></ul>
   </section>
 </main>
-<dialog id="armeria" aria-labelledby="tituloArmeria">
-  <h2 class="paso" id="tituloArmeria">Armería</h2>
-  <ul id="lista"></ul>
-  <button type="button" class="principal" id="cerrar">Volver al taller</button>
+<nav>
+  <button type="button" data-pestana="forja">Forja</button>
+  <button type="button" data-pestana="armas">Armas (<span id="cuantas">0</span>)</button>
+  <button type="button" data-pestana="nucleos">Núcleos</button>
+</nav>
+<p id="aviso" role="status"></p>
+<dialog id="ficha" aria-labelledby="fichaTitulo">
+  <canvas id="fichaDibujo"></canvas>
+  <h2 class="titulo" id="fichaTitulo"></h2>
+  <div class="resumen"><b id="fichaDano"></b><ul class="efectos" id="fichaEfectos"></ul></div>
+  <div id="fichaCuerpo"></div>
 </dialog>
 <script src="contenido.js"></script>
 <script src="reglas.js"></script>
