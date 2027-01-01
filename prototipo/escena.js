@@ -180,5 +180,5 @@
   }
 
   const golpe = n => chisporrotear(mezcla(-20, 90, n / 2), Y.pieza - 14, 34, '#fff2b0');
-  Forja.escena = { pintar, miniatura, golpe };
+  Forja.escena = { pintar, miniatura, golpe, preparar, dibujarArma };
 })();

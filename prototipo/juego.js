@@ -1,8 +1,8 @@
 // Une las reglas con la pantalla: guarda el estado, manda órdenes a las reglas y vuelve a pintar.
 {
-  const { contenido: C, reglas: R, escena: E } = Forja;
+  const { contenido: C, reglas: R, combate: K, dungeon: D, escena: E, cueva: Q } = Forja;
   const $ = id => document.getElementById(id);
-  const CLAVE = 'forja-v3', CLAVE_ANTERIOR = 'forja-v2', DURACION = 1.2;
+  const CLAVE = 'forja-v3', CLAVE_ANTERIOR = 'forja-v2', DURACION = 1.2, VELOCIDAD_DUELO = 2.5;
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
 
   const guardado = (() => {
@@ -13,13 +13,16 @@
       return { estado: estado && R.adaptar(estado), sonido };
     } catch { return {}; }
   })();
-  let estado = guardado.estado || R.estadoInicial();
+  let estado = guardado.estado ? R.adaptar(guardado.estado) : R.estadoInicial();
+  let ultima = guardado.ultima || Date.now(); // hasta cuándo está contado el farmeo
   let sonido = guardado.sonido !== false;
   const planoVacio = () => ({ hoja: {}, mango: {}, nucleo: null });
   let plano = guardado.plano || planoVacio();
-  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ estado, sonido, plano })); } catch { /* sin almacenamiento se juega igual */ } };
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ estado, sonido, plano, ultima })); } catch { /* sin almacenamiento se juega igual */ } };
 
-  let pestana = 'forja', parte = 'hoja', forjando = null, golpes = 0;
+  let pestana = 'dungeon', parte = 'hoja', forjando = null, golpes = 0;
+  let duelo = null; // {boss, arma, combate, receta, primera, estado, t}: el resultado ya se sabe, falta verlo
+  let hallazgos = [];
   let ficha = null; // {id, modo: 'ver' | 'mejorar' | 'desmontar' | 'fin', parte, mensaje, arma, recuperado}
 
   let audio;
@@ -77,7 +80,7 @@
       $('estante').innerHTML = claves.map(k => {
         const { tipo, calidad } = R.partirNucleo(k), q = C.calidades[calidad];
         return `<div class="${plano.nucleo === k ? 'puesto' : ''}"><button type="button" data-nucleo="${k}" aria-pressed="${plano.nucleo === k}">${iconoNucleo(k)}<b>${C.nucleos[tipo].nombre}</b><small>${q.nombre}: todo x${q.factor}. ${C.nucleos[tipo].efecto}</small><em>Tienes ${estado.nucleos[k]}</em></button></div>`;
-      }).join('') || '<p>No te quedan núcleos. Desmonta un arma o pide un botín de prueba.</p>';
+      }).join('') || '<p>No te quedan núcleos. Se consiguen farmeando en la dungeon.</p>';
     } else {
       const lleno = R.total(plano[parte]) >= H[parte];
       $('estante').innerHTML = Object.entries(C.materiales).map(([id, m]) => {
@@ -89,10 +92,76 @@
     $('forjar').textContent = forjando !== null ? 'Forjando...' : pega || 'Forjar';
   }
 
+  const porMinuto = arma => `${Math.round(60 / D.segundosPorBaja(arma, estado.zona))} enemigos por minuto`;
+
+  function pintarDungeon() {
+    const panel = document.querySelector('[data-panel=dungeon]');
+    if (duelo) {
+      panel.innerHTML = `<h2 class="titulo">${duelo.boss.nombre}</h2>
+        <div class="vidas"><span>${duelo.boss.nombre}</span><u><b id="vidaBoss"></b></u><span>Tú</span><u><b id="vidaMia" class="mia"></b></u></div>
+        <p class="centro" id="relojDuelo"></p><button type="button" class="segundo ancho" data-saltar>Ver el resultado</button>`;
+      return;
+    }
+    const z = D.zona(estado.zona), arma = D.armaEquipada(estado), boss = z.boss, vencido = boss && estado.vencidos.includes(boss.id);
+    panel.innerHTML = `<h2 class="titulo">${z.nombre}</h2>
+      <p class="centro">${porMinuto(arma)} con ${arma ? `tu ${R.calcular(arma).nombre.toLowerCase()}` : 'las manos vacías. <b>Forja un arma</b>'}</p>
+      <div class="hallazgos"><span>Últimos hallazgos</span>${hallazgos.map(h => (h.includes(':') ? iconoNucleo(h) : iconoMaterial(h))).join('') || '<span>ninguno aún</span>'}</div>
+      ${boss ? `<div class="boss"><div><b>${boss.nombre}${vencido ? ' (vencido)' : ''}</b><p>${boss.rasgo}.</p><p>Vida ${boss.vida}. Tienes ${boss.limite} segundos. Perder no quita nada.</p></div>
+        <button type="button" class="principal" data-retar>${vencido ? 'Repetir' : 'Retar'}</button></div>` : '<p class="centro fin">Es la última zona del prototipo.</p>'}
+      <h3>¿Dónde farmeas?</h3>
+      <div class="zonas">${C.zonas.map((x, i) => {
+        const abierta = D.abierta(estado, x.id);
+        return `<button type="button" data-zona="${x.id}" aria-pressed="${x.id === z.id}" ${abierta ? '' : 'disabled'}><b>${x.nombre}</b>
+          <span class="botin">${Object.keys(x.materiales).map(m => `<span>${iconoMaterial(m)}${estado.materiales[m]}</span>`).join('')}</span>
+          <small>${abierta ? `Núcleos: ${[...new Set(x.nucleos.tipos)].map(t => C.nucleos[t].nombre.replace('Núcleo ', '')).join(' y ')}` : `Se abre al vencer al ${C.zonas[i - 1].boss.nombre.toLowerCase()}`}</small></button>`;
+      }).join('')}</div>
+      <button type="button" class="enlace" data-reiniciar>Empezar de cero</button>`;
+  }
+
+  function informar(titulo, html, botones = '<button type="button" class="principal" data-cerrarinforme>Seguir</button>') {
+    $('informeTitulo').textContent = titulo;
+    $('informeCuerpo').innerHTML = html + botones;
+    if (!$('informe').open) $('informe').showModal();
+  }
+
+  const nucleosHtml = cosas => Object.entries(cosas).map(([k, n]) => `<li>${iconoNucleo(k)}x${n} ${nombreNucleo(k)}</li>`).join('');
+  const duracion = s => (s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`);
+
+  function ponerAlDia() {
+    const ahora = Date.now(), pasado = Math.max(0, (ahora - ultima) / 1000);
+    ultima = ahora;
+    if (duelo) return;
+    const ausente = pasado > 60, tope = C.farmeo.maxAusencia;
+    const r = D.farmear(estado, Math.min(pasado, tope), Math.random);
+    estado = r.estado;
+    if (!r.bajas) return;
+    hallazgos = [...Object.keys(r.botin.nucleos), ...Object.keys(r.botin.materiales), ...hallazgos].slice(0, 6);
+    guardar(); pendiente = true;
+    if (ausente) informar('Mientras no estabas', `<p class="centro">${duracion(Math.min(pasado, tope))} de farmeo${pasado > tope ? ' (el máximo)' : ''} y ${r.bajas} enemigos.</p><ul class="cosas">${nucleosHtml(r.botin.nucleos)}${lista(r.botin.materiales)}</ul>`);
+  }
+
+  function terminarDuelo() {
+    const { boss, combate: k, receta, primera, estado: nuevo } = duelo;
+    duelo = null;
+    // El duelo no cambia el inventario mientras se ve, así que su estado sigue siendo el bueno.
+    cambiar(nuevo);
+    const r = receta && C.recetas[receta];
+    if (k.gana) {
+      sonidos.fin();
+      const siguiente = C.zonas[C.zonas.findIndex(z => z.boss === boss) + 1];
+      informar('¡Victoria!', `<p class="mensaje bien">${boss.nombre} ha caído en ${Math.round(k.tiempo)} segundos.</p>
+        ${primera ? `<p>Se abre una zona nueva: <b>${siguiente.nombre}</b>, con ${Object.keys(siguiente.materiales).map(m => C.materiales[m].nombre.toLowerCase()).join(' y ')}.</p>` : ''}
+        ${r ? `<p>Aprendes la receta del ${nombreNucleo(`${r.nucleo}:${r.a}`).toLowerCase()}.</p>` : ''}`);
+    } else {
+      sonidos.romper();
+      informar(k.vida > 0 ? 'Se acabó el tiempo' : 'Has caído', `<p class="mensaje mal">Al ${boss.nombre.toLowerCase()} le quedaba un ${Math.ceil(k.vidaEnemigo * 100)} % de vida.</p><p>${K.consejo(k)}</p><p>No pierdes nada. Vuelves a tu zona.</p>`);
+    }
+  }
+
   function pintarArmas() {
     $('listaArmas').innerHTML = estado.armas.map(a => {
       const v = R.calcular(a);
-      return `<li><button type="button" data-arma="${a.id}"><canvas></canvas><span><b>${v.nombre}${a.mejoras ? ' +' + a.mejoras : ''}</b><small>Daño ${v.dano}. ${Object.entries(v.efectos).map(([n, x]) => `${n} ${x}`).join(', ')}</small></span></button></li>`;
+      return `<li><button type="button" data-arma="${a.id}"><canvas></canvas><span><b>${v.nombre}${a.mejoras ? ' +' + a.mejoras : ''}${a.id === estado.equipada ? ' <mark>En uso</mark>' : ''}</b><small>${porMinuto(a)}. Daño ${v.dano}. ${Object.entries(v.efectos).map(([n, x]) => `${n} ${x}`).join(', ')}</small></span></button></li>`;
     }).join('') || '<li class="vacia">Aún no tienes armas. Forja la primera.</li>';
     $('listaArmas').querySelectorAll('canvas').forEach((c, i) => E.miniatura(c, estado.armas[i]));
   }
@@ -101,7 +170,7 @@
     $('listaRecetas').innerHTML = Object.entries(C.recetas).map(([id, r]) => {
       const de = `${r.nucleo}:${r.de}`, a = `${r.nucleo}:${r.a}`, sabe = estado.recetas.includes(id);
       return `<li class="${sabe ? '' : 'bloqueada'}"><div class="fusion">${iconoNucleo(de)}<span>x${r.cantidad}</span><span aria-hidden="true">=</span>${iconoNucleo(a)}</div>
-        <div><b>${nombreNucleo(a)}</b><small>${sabe ? `Tienes ${estado.nucleos[de] || 0} de los ${r.cantidad} que pide` : 'Te falta la receta'}</small></div>
+        <div><b>${nombreNucleo(a)}</b><small>${sabe ? `Tienes ${estado.nucleos[de] || 0} de los ${r.cantidad} que pide` : 'La receta se consigue venciendo a un boss'}</small></div>
         <button type="button" class="principal" data-fusionar="${id}" aria-label="Fusionar ${nombreNucleo(a)}" ${R.puedeFusionar(estado, id) ? '' : 'disabled'}>Fusionar</button></li>`;
     }).join('');
   }
@@ -112,6 +181,7 @@
     const v = R.calcular(arma), n = R.costeMejora(arma);
     $('fichaTitulo').textContent = ficha.modo === 'fin' ? 'Arma desmontada' : v.nombre + (arma.mejoras ? ` +${arma.mejoras}` : '');
     $('fichaDano').textContent = `Daño ${v.dano}`;
+    $('fichaRitmo').textContent = ficha.modo === 'fin' ? '' : porMinuto(arma) + (arma.id === estado.equipada ? '. La llevas puesta' : '');
     $('fichaEfectos').innerHTML = efectosHtml(v.efectos);
     $('fichaDibujo').hidden = $('fichaResumen').hidden = ficha.modo === 'fin';
     const mensaje = ficha.mensaje ? `<p class="mensaje ${ficha.mensaje.tipo}" role="status">${ficha.mensaje.texto}</p>` : '';
@@ -126,7 +196,8 @@
     } else if (ficha.modo === 'ver') {
       html = `<dl><dt>Hoja</dt><dd><ul class="cosas">${lista(arma.hoja)}</ul></dd><dt>Mango</dt><dd><ul class="cosas">${lista(arma.mango)}</ul></dd><dt>Núcleo</dt><dd><ul class="cosas"><li>${iconoNucleo(arma.nucleo)}${nombreNucleo(arma.nucleo)}</li></ul>${marcas}</dd></dl>
         <div class="acciones"><button type="button" class="principal" data-modo="mejorar" ${n ? '' : 'disabled'}>${n ? 'Mejorar' : 'Mejorada al máximo'}</button><button type="button" class="segundo" data-modo="desmontar">Desmontar</button></div>
-        <button type="button" class="segundo" data-cerrar>Cerrar</button>`;
+        <details><summary>Qué hace cada efecto</summary>${Object.keys(v.efectos).map(e => `<p><b>${e}.</b> ${C.efectos[e].texto}.</p>`).join('')}</details>
+        <div class="acciones">${arma.id === estado.equipada ? '' : `<button type="button" class="principal" data-equipar="${arma.id}">Equipar</button>`}<button type="button" class="segundo" data-cerrar>Cerrar</button></div>`;
     } else if (ficha.modo === 'mejorar') {
       html = `<p>Añade un componente más. La mejora ${arma.mejoras + 1} de ${C.ajustes.maxMejoras} gasta ${n} del material que elijas.</p>
         <p class="riesgo"><b>${porciento(R.exitoMejora(arma))} de éxito.</b> Si falla, pierdes el material y el núcleo se desgasta${fallos === maxFallos - 1 ? '. <b>Otro fallo desmonta el arma.</b>' : `. Al fallo ${maxFallos}, el arma se desmonta.`}</p>${marcas}
@@ -148,9 +219,10 @@
     for (const p of document.querySelectorAll('[data-panel]')) p.hidden = p.dataset.panel !== pestana;
     for (const b of document.querySelectorAll('[data-pestana]')) b.setAttribute('aria-pressed', b.dataset.pestana === pestana);
     $('escena').hidden = pestana !== 'forja';
+    $('cueva').hidden = pestana !== 'dungeon';
     $('cuantas').textContent = estado.armas.length;
     $('sonido').textContent = sonido ? 'Sonido: sí' : 'Sonido: no';
-    ({ forja: pintarForja, armas: pintarArmas, nucleos: pintarNucleos })[pestana]();
+    ({ dungeon: pintarDungeon, forja: pintarForja, armas: pintarArmas, nucleos: pintarNucleos })[pestana]();
   }
 
   let temporizador;
@@ -183,8 +255,22 @@
   }
 
   // Un solo manejador: cada botón dice en sus datos qué orden lanza.
+  const arriba = () => { document.querySelector('main').scrollTop = 0; };
   const ordenes = {
-    pestana: v => { pestana = v; $('aviso').classList.remove('visible'); pintar(); },
+    zona: id => { hallazgos = []; cambiar(D.elegirZona(estado, id)); arriba(); },
+    equipar: id => { cambiar(D.equipar(estado, +id)); pintarFicha(); },
+    retar: () => {
+      ponerAlDia();
+      const arma = D.armaEquipada(estado);
+      duelo = { boss: D.zona(estado.zona).boss, arma, t: 0, visto: 0, ...D.retarBoss(estado) };
+      pintar();
+    },
+    saltar: () => terminarDuelo(),
+    cerrarinforme: () => $('informe').close(),
+    reiniciar: () => informar('¿Empezar de cero?', '<p>Se borran tus armas, materiales, núcleos y zonas abiertas. No se puede deshacer.</p>',
+      '<div class="acciones"><button type="button" class="principal" data-borrar>Borrar y empezar</button><button type="button" class="segundo" data-cerrarinforme>Cancelar</button></div>'),
+    borrar: () => { $('informe').close(); plano = planoVacio(); hallazgos = []; parte = 'hoja'; cambiar(R.estadoInicial()); },
+    pestana: v => { pestana = v; arriba(); $('aviso').classList.remove('visible'); pintar(); },
     parte: v => { parte = v; pintar(); },
     poner: id => ajustarPlano(id, 1),
     quitar: id => ajustarPlano(id, -1),
@@ -214,18 +300,47 @@
     const b = ev.target.closest('button');
     if (!b || b.disabled || forjando !== null) return;
     const [clave, valor] = Object.entries(b.dataset)[0] || [];
-    if (!ordenes[clave]) return;
+    if (!ordenes[clave] || (duelo && clave !== 'saltar')) return;
     ordenes[clave](valor);
     if (!b.isConnected) document.querySelector(`[data-${clave}="${valor}"]:not(:disabled)`)?.focus({ preventScroll: true });
   });
   $('forjar').onclick = () => { if (forjando === null && !R.pega(estado, plano)) { forjando = 0; golpes = 0; pintar(); } };
   $('sonido').onclick = () => { sonido = !sonido; guardar(); pintar(); };
-  $('botin').onclick = () => {
-    if (forjando !== null) return;
-    const r = R.recetaPendiente(estado);
-    cambiar(R.recibirBotin(estado));
-    avisar('Botín recibido' + (r ? `, con la receta del ${nombreNucleo(`${C.recetas[r].nucleo}:${C.recetas[r].a}`).toLowerCase()}` : ''));
-  };
+  // El farmeo cambia los números cada pocos segundos. Se repinta sin robar una pulsación ni el foco.
+  let pendiente = false, pulsando = false;
+  addEventListener('pointerdown', () => { pulsando = true; }, true);
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => setTimeout(() => { pulsando = false; }), true);
+  function repintar() {
+    if (!pendiente || pulsando || forjando !== null || duelo) return;
+    pendiente = false;
+    const [clave, valor] = Object.entries(document.activeElement?.dataset || {})[0] || [];
+    if (pestana !== 'armas') pintar();
+    if ($('ficha').open && ficha.modo === 'mejorar') pintarFicha();
+    if (clave && !document.activeElement?.dataset[clave]) [...document.querySelectorAll(`[data-${clave}]`)].find(x => x.dataset[clave] === valor)?.focus({ preventScroll: true });
+  }
+
+  function pintarCueva(t) {
+    const arma = duelo ? duelo.arma : D.armaEquipada(estado);
+    const base = { zona: estado.zona, arma, enemigo: duelo ? 'golem' : D.zona(estado.zona).enemigos[estado.bajas % 2] };
+    const en = duelo ? duelo.t : estado.progreso - C.combate.paseo;
+    if (en < 0) return Q.pintar($('cueva'), { ...base, camino: estado.progreso / C.combate.paseo }, t);
+    const { traza } = duelo ? duelo.combate : D.combateDeZona(arma, estado.zona);
+    const i = Math.min(traza.length - 1, Math.floor(en / 0.1));
+    const hace = campo => { for (let j = i; j >= 0 && j > i - 4; j--) if (traza[j][campo]) return en - traza[j].t + 0.1; return 9; };
+    Q.pintar($('cueva'), { ...base, camino: 1, golpe: hace('golpe'), recibido: hace('recibido'), vida: traza[i].vida, vidaEnemigo: traza[i].enemigo }, t);
+    return traza[i];
+  }
+
+  function avanzarDuelo(dt) {
+    duelo.t += dt * VELOCIDAD_DUELO;
+    const { traza } = duelo.combate, i = Math.min(traza.length, Math.floor(duelo.t / 0.1));
+    for (; duelo.visto < i; duelo.visto++) if (traza[duelo.visto].golpe) sonidos.golpe();
+    const ahora = traza[Math.max(0, i - 1)];
+    $('vidaBoss').style.width = ahora.enemigo * 100 + '%';
+    $('vidaMia').style.width = ahora.vida * 100 + '%';
+    $('relojDuelo').textContent = `${Math.max(0, Math.ceil(duelo.boss.limite - duelo.t))} segundos`;
+    if (duelo.t > duelo.combate.tiempo + 1) terminarDuelo();
+  }
 
   let antes = 0;
   function cuadro(ms) {
@@ -235,10 +350,14 @@
       if (Math.floor(forjando * 3) > golpes) { E.golpe(golpes++); sonidos.golpe(); try { navigator.vibrate?.(25); } catch { /* no disponible */ } }
       if (forjando >= 1) terminarForja();
     }
+    ponerAlDia();
+    if (duelo) avanzarDuelo(dt);
+    repintar();
+    if (pestana === 'dungeon') pintarCueva(ms / 1000);
     if (pestana === 'forja') E.pintar($('escena'), plano, forjando === null ? null : Math.min(0.999, forjando), ms / 1000, dt);
     requestAnimationFrame(cuadro);
   }
 
-  Forja.estado = () => ({ estado, plano, forjando });
+  Forja.estado = () => ({ estado, plano, forjando, duelo });
   pintar(); requestAnimationFrame(cuadro);
 }

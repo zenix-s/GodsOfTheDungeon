@@ -1,6 +1,7 @@
 // Reglas de la forja. Funciones puras: reciben el estado y devuelven uno nuevo, sin conocer el HTML.
 // El azar entra como parámetro (un número de 0 a 1), así cada caso se puede probar.
-// estado: {materiales, nucleos: {'igneo:comun': n}, recetas: [id], armas: [arma], siguienteId}
+// estado: {materiales, nucleos: {'igneo:comun': n}, recetas: [id], armas: [arma], siguienteId,
+//          zona, vencidos: [boss], equipada: id de arma o null, progreso: segundos hacia la próxima baja, bajas}
 // arma:   {id, hoja: {material: n}, mango: {material: n}, nucleo: 'igneo:comun', mejoras, desgaste, maxFallos, gastado: {material: n}}
 (function (raiz) {
   const Forja = (raiz.Forja = raiz.Forja || {});
@@ -24,19 +25,22 @@
   };
   const partirNucleo = clave => { const [tipo, calidad] = clave.split(':'); return { tipo, calidad }; };
 
-  // Adapta una partida guardada con la primera lista de materiales (glándula y seda son ahora el aguijón).
+  // Completa una partida guardada por una versión anterior. Glándula y seda son ahora el aguijón.
   const ANTIGUOS = { glandula: 'arana', seda: 'arana' };
   function adaptar(estado) {
     const cambiar = cosas => Object.entries(cosas).reduce((r, [id, n]) => sumar(r, { [ANTIGUOS[id] || id]: n }), {});
     const vacio = Object.fromEntries(Object.keys(C.materiales).map(id => [id, 0]));
     return {
+      ...dungeonInicial(),
+      equipada: estado.armas[0]?.id ?? null,
       ...estado,
       materiales: { ...vacio, ...cambiar(estado.materiales) },
       armas: estado.armas.map(a => ({ ...a, hoja: cambiar(a.hoja), mango: cambiar(a.mango), gastado: cambiar(a.gastado) })),
     };
   }
 
-  const estadoInicial = () => ({ ...structuredClone(C.inicial), armas: [], siguienteId: 1 });
+  const dungeonInicial = () => ({ zona: C.zonas[0].id, vencidos: [], equipada: null, progreso: 0, bajas: 0 });
+  const estadoInicial = () => ({ ...structuredClone(C.inicial), armas: [], siguienteId: 1, ...dungeonInicial() });
 
   // El material y su cantidad dicen qué da cada parte; el tier del núcleo multiplica el total.
   // Admite un plano a medias, para enseñar el resultado mientras se eligen los componentes.
@@ -78,6 +82,7 @@
       materiales: sumar(estado.materiales, gastado, -1),
       nucleos: sumar(estado.nucleos, { [plano.nucleo]: 1 }, -1),
       armas: [arma, ...estado.armas],
+      equipada: estado.equipada ?? arma.id, // la primera arma se empuña sola
       siguienteId: estado.siguienteId + 1,
     };
   }
@@ -134,6 +139,7 @@
         materiales: sumar(estado.materiales, materiales),
         nucleos: nucleo ? sumar(estado.nucleos, { [nucleo]: 1 }) : estado.nucleos,
         armas: estado.armas.filter(a => a.id !== id),
+        equipada: estado.equipada === id ? null : estado.equipada,
       },
     };
   }
@@ -152,16 +158,6 @@
 
   const recetaPendiente = estado => Object.keys(C.recetas).find(id => !estado.recetas.includes(id));
 
-  function recibirBotin(estado) {
-    const nueva = recetaPendiente(estado);
-    return {
-      ...estado,
-      materiales: sumar(estado.materiales, C.botin.materiales),
-      nucleos: sumar(estado.nucleos, C.botin.nucleos),
-      recetas: nueva ? [...estado.recetas, nueva] : estado.recetas,
-    };
-  }
-
-  Forja.reglas = { total, partirNucleo, estadoInicial, adaptar, calcular, pega, forjar, costeMejora, exitoMejora, desgaste, maxFallos, perdidaNucleo, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, recibirBotin };
+  Forja.reglas = { total, partirNucleo, estadoInicial, adaptar, calcular, pega, forjar, costeMejora, exitoMejora, desgaste, maxFallos, perdidaNucleo, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, sumar };
   if (typeof module !== 'undefined') module.exports = Forja.reglas;
 })(globalThis);

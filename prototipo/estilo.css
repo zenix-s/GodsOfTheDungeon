@@ -79,3 +79,34 @@ dt{color:var(--suave);padding-top:2px}
 .desgaste{display:flex;align-items:center;gap:6px;color:var(--suave);margin-top:4px}
 .desgaste i{width:16px;height:16px;border-radius:50%;border:2px solid var(--suave)}
 .desgaste .roto{background:#ff5b3e;border-color:#ff5b3e}
+#cueva{flex:0 1 250px;min-height:150px;width:100%;display:block}
+nav button{padding:6px 4px;white-space:nowrap}
+h3{font-size:16px;margin:12px 0 6px;text-align:center}
+.centro{text-align:center;color:var(--suave)}
+.fin{margin-top:10px}
+[data-panel=dungeon]{padding-bottom:12px}
+.hallazgos{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;color:var(--suave);font-size:15px}
+.boss{display:flex;align-items:center;gap:12px;background:var(--pieza);border-radius:12px;padding:10px 12px}
+.boss div{flex:1}
+.boss b{font-size:18px}
+.boss p{font-size:15px;color:var(--suave);line-height:1.25}
+.boss button{min-height:56px}
+.zonas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zonas button{display:flex;flex-direction:column;gap:5px;text-align:left;padding:9px 11px;line-height:1.15}
+.zonas small{font-size:14px;font-weight:500;color:var(--suave);margin-top:auto}
+.zonas [aria-pressed=true] small{color:#7a3b35}
+.botin{display:flex;flex-wrap:wrap;gap:3px 9px;font-size:15px}
+.botin span{display:flex;align-items:center;gap:3px}
+.botin svg{width:22px;height:22px}
+.zonas [aria-pressed=true] .botin svg{background:#3b1822;border-radius:5px}
+.enlace{display:block;margin:10px auto 0;background:none;color:var(--suave);text-decoration:underline;font-weight:500}
+.vidas{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 12px;margin:8px 0}
+.vidas u{height:18px;border-radius:9px;background:#2a0f18;overflow:hidden}
+.vidas b{display:block;height:100%;width:100%;background:#ff5b3e}
+.vidas .mia{background:#8fd14f}
+.ancho{width:100%;margin-top:8px}
+mark{background:var(--fuego);color:#3b1822;border-radius:5px;padding:1px 6px;font-size:13px}
+#informeCuerpo{display:grid;gap:10px;margin-top:10px}
+summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--suave);text-decoration:underline}
+details p{font-size:15px;margin-bottom:4px}
+@media(min-width:900px) and (max-height:760px){#cueva{height:100%;max-height:none}#cueva:not([hidden])~main{grid-column:2}}

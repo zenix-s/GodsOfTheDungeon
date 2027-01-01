@@ -4,7 +4,8 @@ const assert = require('node:assert');
 const { contenido: C } = require('./contenido.js');
 const R = require('./reglas.js');
 const plano = { hoja: { hierro: 1, arana: 2 }, mango: { roble: 1 }, nucleo: 'igneo:comun' };
-const conArma = () => R.forjar(R.estadoInicial(), plano);
+const almacen = () => ({ ...R.estadoInicial(), materiales: { hierro: 8, roble: 6, colmillo: 4, hueso: 4, arana: 3, cuerno: 3 }, nucleos: { 'igneo:comun': 4, 'gelido:comun': 2 } });
+const conArma = () => R.forjar(almacen(), plano);
 
 test('cada unidad reparte la misma fuerza entre los efectos de su material', () => {
   const hoja = h => R.calcular({ hoja: h, mango: {}, nucleo: null });
@@ -20,7 +21,7 @@ test('el tier del núcleo multiplica el daño y todos los efectos', () => {
 });
 
 test('una partida con los materiales antiguos se conserva', () => {
-  const e = R.adaptar({ ...R.estadoInicial(), materiales: { hierro: 2, glandula: 3, seda: 1 }, armas: [{ id: 1, hoja: { glandula: 1, seda: 1 }, mango: { seda: 1 }, nucleo: 'igneo:raro', mejoras: 0, gastado: { glandula: 1, seda: 2 } }] });
+  const e = R.adaptar({ ...almacen(), materiales: { hierro: 2, glandula: 3, seda: 1 }, armas: [{ id: 1, hoja: { glandula: 1, seda: 1 }, mango: { seda: 1 }, nucleo: 'igneo:raro', mejoras: 0, gastado: { glandula: 1, seda: 2 } }] });
   assert.equal(e.materiales.arana, 4);
   assert.equal(e.materiales.cuerno, 0);
   assert.deepEqual(e.armas[0].hoja, { arana: 2 });
@@ -28,15 +29,15 @@ test('una partida con los materiales antiguos se conserva', () => {
 });
 
 test('forjar gasta componentes y núcleo sin tocar el estado anterior', () => {
-  const antes = R.estadoInicial(), e = R.forjar(antes, plano);
+  const antes = almacen(), e = R.forjar(antes, plano);
   assert.equal(e.materiales.arana, antes.materiales.arana - 2);
   assert.equal(e.nucleos['igneo:comun'], 3);
   assert.equal(e.armas.length, 1);
-  assert.deepEqual(antes, R.estadoInicial());
+  assert.deepEqual(antes, almacen());
 });
 
 test('no se forja sin todas las partes, sin hueco o sin materiales', () => {
-  const e = R.estadoInicial();
+  const e = almacen();
   assert.throws(() => R.forjar(e, { ...plano, mango: {} }));
   assert.throws(() => R.forjar(e, { ...plano, nucleo: null }));
   assert.throws(() => R.forjar(e, { ...plano, hoja: { hierro: 4 } }));
@@ -90,13 +91,13 @@ test('un arma guardada sin desgaste cuenta como nueva', () => {
 test('desmontar devuelve la mitad de los materiales, y el núcleo si aguanta', () => {
   const { estado: e } = R.desmontar(conArma(), 1, 0.5);
   assert.equal(e.armas.length, 0);
-  assert.deepEqual(e.nucleos, R.estadoInicial().nucleos);
-  assert.equal(R.total(e.materiales), R.total(R.estadoInicial().materiales) - 2);
+  assert.deepEqual(e.nucleos, almacen().nucleos);
+  assert.equal(R.total(e.materiales), R.total(almacen().materiales) - 2);
   assert.equal(R.desmontar(conArma(), 1, 0.05).estado.nucleos['igneo:comun'], 3);
 });
 
 test('fusionar pide receta y núcleos suficientes', () => {
-  const e = R.estadoInicial();
+  const e = almacen();
   const f = R.fusionar(e, 'igneo-raro');
   assert.equal(f.nucleos['igneo:comun'], 1);
   assert.equal(f.nucleos['igneo:raro'], 1);
