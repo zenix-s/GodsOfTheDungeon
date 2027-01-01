@@ -6,7 +6,7 @@ No entra en la [primera fase del prototipo](prototipo.md).
 
 - El farmeo es **continuo**, y el jugador decide **dónde** (2027-01-01).
 - El **personaje principal eres tú**, y puede ir a la zona más profunda si lo eliges (2027-01-01).
-- Después se desbloquean **ayudantes**, que se mandan a zonas secundarias (2027-01-01).
+- Después se desbloquean **ayudantes**, que se mandan a zonas secundarias (2027-01-01). Su especialidad y rareza están en [ayudantes.md](ayudantes.md).
 - Para farmear en una zona de más nivel hay que vencer a un **boss** (2027-01-01).
 - Lo que se consigue son materiales para la herrería, y con mejor equipo se llega más lejos (2026-12-25).
 
@@ -57,12 +57,6 @@ Así el principal marca el progreso y los ayudantes mantienen el suministro. Las
 
 - **Pocos ayudantes.** Tres o cuatro como máximo: equipar a diez en el móvil sería trabajo. Un botón de «equipar lo mejor disponible» ayuda.
 - **Forjar no interrumpe el farmeo.** Aunque el principal esté en la dungeon, la herrería siempre está disponible. Si hubiera que elegir, la parte más divertida frenaría el progreso.
-
-## Propuesta: cada ayudante tiene una especialidad
-
-Uno rinde más con minerales, otro con materiales de bestias. Da un motivo para decidir a quién se manda y dónde, con un solo dato por ayudante.
-
-Alternativa: todos iguales. Es más simple, pero da lo mismo a quién se envía.
 
 ## Propuesta: con el juego cerrado se sigue farmeando
 

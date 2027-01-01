@@ -7,6 +7,7 @@ Juego de móvil idle incremental: llevas una herrería, fabricas equipo y con é
 | [concepto.md](concepto.md) | Qué es el juego y qué no es |
 | [bucle-principal.md](bucle-principal.md) | Qué hace el jugador y por qué quiere repetirlo |
 | [fabricacion.md](fabricacion.md) | Partes del arma, materiales, mejorar, desmontar y fusionar núcleos |
+| [ayudantes.md](ayudantes.md) | Especialidad, rareza, gacha y fusión |
 | [encantamientos.md](encantamientos.md) | Huecos, protección, cargas y precio |
 | [progresion.md](progresion.md) | Inicio, midgame y endgame, y qué se desbloquea en cada etapa |
 | [dungeon.md](dungeon.md) | Zonas, farmeo continuo y bosses |

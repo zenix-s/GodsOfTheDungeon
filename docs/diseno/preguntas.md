@@ -16,8 +16,8 @@ Hay propuestas para las seis primeras y para las recetas en [fabricacion.md](fab
 
 ## Sobre el bucle
 
-10. **¿Los ayudantes tienen especialidad o son todos iguales?** Ver [dungeon.md](dungeon.md).
-11. **¿Cómo se desbloquean los ayudantes?** Propuesta en [progresion.md](progresion.md): venciendo a algunos bosses.
+10. **¿Qué especialidades hay?** Propuesta en [ayudantes.md](ayudantes.md).
+11. **¿Cómo se consigue el primer ayudante?** El gacha queda para más adelante. Propuesta en [progresion.md](progresion.md): venciendo a algunos bosses.
 12. **¿Qué distingue a un boss de otro?** Propuesta en [dungeon.md](dungeon.md).
 13. **¿Se pierde algo al caer contra un boss?** Ver [dungeon.md](dungeon.md).
 14. **¿Cuánto se acumula con el juego cerrado?** Ver [dungeon.md](dungeon.md).
@@ -36,4 +36,4 @@ Hay propuestas para las seis primeras y para las recetas en [fabricacion.md](fab
 
 22. **¿Para qué sirven las herramientas?** Podrían determinar qué materiales se pueden recoger.
 23. **¿Qué pasa al vencer al último boss?** El juego puede terminar, seguir con zonas infinitas o permitir reiniciar con ventajas, como hacen muchos juegos incrementales.
-24. **¿Se quiere ganar dinero con él?** Condiciona las esperas y la economía, así que conviene saberlo antes de equilibrar.
+24. **¿Se quiere ganar dinero con él?** Decide si el gacha se paga jugando o con dinero real, y con ello las esperas y la economía. Ver [ayudantes.md](ayudantes.md).

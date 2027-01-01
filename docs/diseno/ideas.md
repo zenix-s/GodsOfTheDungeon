@@ -14,6 +14,10 @@ Un modo aparte en el que el jugador mueve a un personaje por la dungeon, los ene
 - **En contra:** es casi un segundo juego, con animaciones, controles táctiles y equilibrio propios.
 - **Cuándo retomarlo:** cuando el bucle de la herrería funcione por sí solo.
 
+### Gacha y fusión de ayudantes (2027-01-01)
+
+Ver [ayudantes.md](ayudantes.md).
+
 ## Descartadas
 
 ### Forja activa con minijuego (2027-01-01)
