@@ -21,7 +21,7 @@ Hay propuestas para las seis primeras y para las recetas en [fabricacion.md](fab
 
 ## Sobre la progresión
 
-12. **¿De dónde sale el material raro de los encantamientos?** Puede ser uno exclusivo para encantar o los mismos de rango alto que se usan para forjar.
+12. **¿Todos los encantamientos se pagan con el mismo material raro?** Ver [encantamientos.md](encantamientos.md).
 13. **¿Qué queda al perder un arma del endgame?** Ver [progresion.md](progresion.md).
 14. **¿El tier del núcleo limita cuánto se puede mejorar?** Ver [progresion.md](progresion.md).
 15. **¿Un fallo protegido deja intactos el contador y el núcleo?** Ver [encantamientos.md](encantamientos.md).

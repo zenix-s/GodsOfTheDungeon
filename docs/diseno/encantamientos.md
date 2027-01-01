@@ -6,7 +6,7 @@ Mecánica de midgame y endgame. No entra en la [primera fase del prototipo](prot
 
 - El tier del arma da **huecos para encantamientos**. Por ejemplo, un arma de tier 4 tendría cuatro.
 - Se pueden añadir **en cualquier momento**.
-- Ponerlos **tiene un precio**, que se paga con un **material raro**.
+- Ponerlos **tiene un precio**, que se paga con un **material raro que solo sirve para encantar**.
 - Uno de ellos es el de **protección**:
   - Protege el arma cuando falla una mejora, y cada fallo gasta una carga.
   - El número de cargas depende de la calidad del encantamiento.
@@ -24,6 +24,14 @@ Puede fallar por tres sitios:
 - **Que elimine el riesgo.** Si se puede reponer cada vez que se agota, quien tenga recursos no pierde nunca un arma. El fallo pasa a ser solo un coste.
 - **Que el hueco no cueste nada.** Como desaparece al gastarse, lo óptimo es mejorar primero con protección y llenar los huecos después. No llega a competir con otros encantamientos.
 - **Que los demás encantamientos no estén a la altura.** Con uno tan valioso, los otros necesitan un atractivo claro.
+
+## Propuesta: un solo material para todos los encantamientos
+
+La protección y los demás encantamientos se pagan con el mismo material raro. Como no se usa para forjar, la duda tiene que estar aquí: gastarlo en proteger un arma o en hacerla más fuerte. También ayuda a que el hueco de la protección cueste algo.
+
+Alternativa: un material distinto para cada encantamiento. Da más objetivos que buscar, pero llena el inventario y elimina esa duda.
+
+Se consigue en zonas avanzadas de la dungeon, así que su aparición es lo que desbloquea los encantamientos, sin una regla aparte.
 
 ## Propuesta: el precio sube con el arma
 
