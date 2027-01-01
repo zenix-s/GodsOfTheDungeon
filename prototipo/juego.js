@@ -115,7 +115,7 @@
     $('fichaEfectos').innerHTML = efectosHtml(v.efectos);
     $('fichaDibujo').hidden = $('fichaResumen').hidden = ficha.modo === 'fin';
     const mensaje = ficha.mensaje ? `<p class="mensaje ${ficha.mensaje.tipo}" role="status">${ficha.mensaje.texto}</p>` : '';
-    const fallos = R.desgaste(arma), maxFallos = C.ajustes.maxFallos;
+    const fallos = R.desgaste(arma), maxFallos = R.maxFallos(arma);
     const marcas = `<span class="desgaste">Desgaste ${Array.from({ length: maxFallos }, (_, i) => `<i class="${i < fallos ? 'roto' : ''}"></i>`).join('')}<span>${fallos} de ${maxFallos}</span></span>`;
     let html = '';
     if (ficha.modo === 'fin') {

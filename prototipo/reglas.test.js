@@ -67,6 +67,14 @@ test('al tercer fallo el arma se desmonta, aunque haya habido aciertos entre med
   assert.equal(r.desmontada.nucleo, null);
 });
 
+test('el límite de fallos es de cada arma', () => {
+  let e = conArma(), r;
+  e.armas[0].maxFallos = 4;
+  for (let i = 0; i < 3; i++) { r = R.mejorar(e, 1, 'hoja', 'hierro', 0.99, 0); e = r.estado; }
+  assert.equal(r.desmontada, null);
+  assert.ok(R.mejorar(e, 1, 'hoja', 'hierro', 0.99, 0).desmontada);
+});
+
 test('el desgaste sube la probabilidad de perder el núcleo', () => {
   const e = conArma(), gastada = { ...e, armas: [{ ...e.armas[0], desgaste: 2 }] };
   assert.equal(R.desmontar(e, 1, 0.4).recuperado.nucleo, 'igneo:comun');

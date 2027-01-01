@@ -1,7 +1,7 @@
 // Reglas de la forja. Funciones puras: reciben el estado y devuelven uno nuevo, sin conocer el HTML.
 // El azar entra como parámetro (un número de 0 a 1), así cada caso se puede probar.
 // estado: {materiales, nucleos: {'igneo:comun': n}, recetas: [id], armas: [arma], siguienteId}
-// arma:   {id, hoja: {material: n}, mango: {material: n}, nucleo: 'igneo:comun', mejoras, desgaste, gastado: {material: n}}
+// arma:   {id, hoja: {material: n}, mango: {material: n}, nucleo: 'igneo:comun', mejoras, desgaste, maxFallos, gastado: {material: n}}
 (function (raiz) {
   const Forja = (raiz.Forja = raiz.Forja || {});
   const C = Forja.contenido || require('./contenido.js').contenido;
@@ -72,7 +72,7 @@
     const motivo = pega(estado, plano);
     exigir(!motivo, motivo);
     const gastado = sumar(plano.hoja, plano.mango);
-    const arma = { id: estado.siguienteId, hoja: { ...plano.hoja }, mango: { ...plano.mango }, nucleo: plano.nucleo, mejoras: 0, desgaste: 0, gastado };
+    const arma = { id: estado.siguienteId, hoja: { ...plano.hoja }, mango: { ...plano.mango }, nucleo: plano.nucleo, mejoras: 0, desgaste: 0, maxFallos: A.maxFallos, gastado };
     return {
       ...estado,
       materiales: sumar(estado.materiales, gastado, -1),
@@ -94,6 +94,7 @@
 
   const exitoMejora = arma => A.exitoMejora[arma.mejoras];
   const desgaste = arma => arma.desgaste || 0;
+  const maxFallos = arma => arma.maxFallos || A.maxFallos; // cada arma lleva el suyo
   const perdidaNucleo = arma => A.perdidaNucleo[Math.min(desgaste(arma), A.perdidaNucleo.length - 1)];
 
   // Si falla, se pierde el material y el núcleo se desgasta. Con demasiados fallos, el arma se desmonta.
@@ -109,7 +110,7 @@
       materiales: sumar(estado.materiales, { [material]: n }, -1),
       armas: estado.armas.map(a => (a.id === id ? nueva : a)),
     };
-    if (desgaste(nueva) < A.maxFallos) return { estado: siguiente, exito, desmontada: null };
+    if (desgaste(nueva) < maxFallos(nueva)) return { estado: siguiente, exito, desmontada: null };
     const fin = desmontar(siguiente, id, azarNucleo);
     return { estado: fin.estado, exito, desmontada: fin.recuperado };
   }
@@ -161,6 +162,6 @@
     };
   }
 
-  Forja.reglas = { total, partirNucleo, estadoInicial, adaptar, calcular, pega, forjar, costeMejora, exitoMejora, desgaste, perdidaNucleo, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, recibirBotin };
+  Forja.reglas = { total, partirNucleo, estadoInicial, adaptar, calcular, pega, forjar, costeMejora, exitoMejora, desgaste, maxFallos, perdidaNucleo, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, recibirBotin };
   if (typeof module !== 'undefined') module.exports = Forja.reglas;
 })(globalThis);
