@@ -7,7 +7,7 @@
 3. **¿Qué aporta el mango?**
 4. **¿Se ve el resultado antes de forjar o se descubre?**
 5. **¿Qué se pierde cuando falla desmontar?** El núcleo, los materiales o ambos.
-6. **¿Los tres fallos son acumulados o seguidos, y el desgaste sigue en el núcleo recuperado?**
+6. **¿Los tres fallos son acumulados o seguidos, y el desgaste sigue en el núcleo recuperado?** También, qué permite aguantar más fallos: el mango, otro ingrediente o un encantamiento.
 7. **¿Cómo se consiguen los núcleos y las recetas de fusión?**
 8. **¿Cuántos rangos de material y cuántos tiers de núcleo hay?**
 9. **¿Las armaduras tienen también tres partes?**
