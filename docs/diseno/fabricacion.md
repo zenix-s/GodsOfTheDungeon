@@ -92,17 +92,17 @@ Cada mejora añade fuerza al arma y gasta materiales, salga bien o mal. Los fall
 
 La última columna está calculada contando que el tercer fallo desmonta el arma. Un +1 es casi seguro y un +3 es una apuesta. Alternativa: que solo cuenten tres fallos **seguidos**. Es más amable, pero cada acierto borra el riesgo y plantarse deja de tener sentido.
 
-## Aguantar más fallos
+## Encantamiento para aguantar más fallos
 
-**Idea de Sergio, por concretar** (2027-01-01): tres fallos es el límite de partida, y algo que se añada al arma puede darle resistencia o más fallos posibles. Podría ser otro ingrediente, un encantamiento o un material.
+**Decidido** (2027-01-01): tres fallos es el límite de partida. Un **encantamiento** puede dar resistencia o más fallos posibles, y se desbloquea más adelante, entre el midgame y el endgame (ver [progresion.md](progresion.md)). Se descartó hacerlo con el material del mango: lo propuso Claude, y habría estado disponible desde el principio.
 
-| Forma | A favor | En contra |
-|---|---|---|
-| **Un material del mango** | No añade huecos ni pantallas; se paga renunciando a velocidad o críticos | Menos visible: hay que explicar que el mango protege |
-| **Un cuarto ingrediente opcional** | Fácil de entender: «refuerzo» | Si solo protege, se pondrá siempre y acaba siendo un coste más |
-| **Un encantamiento posterior** | Permite salvar un arma que ya va mal | Pide un sistema nuevo, con sus materiales y su pantalla |
+**Propuesta: un fallo más, y hay que ponerlo antes.**
 
-**Propuesta: el mango.** Un mango hecho entero de un material resistente da un fallo más y no aporta nada más. Así hay que elegir entre un arma mejor ahora o una que pueda llegar más lejos. El encantamiento encaja como ampliación posterior.
+- Cada arma admite un encantamiento, que se gasta con ella. Si el arma se rompe, se pierde.
+- Solo se puede poner en un arma que aún no haya fallado. Protege una apuesta, pero no arregla una que ya va mal.
+- Se fabrica con materiales raros de la dungeon. Si fuera barato, se pondría siempre y el límite real pasaría a ser cuatro.
+
+Alternativa: permitirlo en cualquier momento. Es más amable, pero lo óptimo sería esperar siempre al segundo fallo.
 
 Con las probabilidades de arriba, las armas que llegan a +3 serían:
 
@@ -111,8 +111,6 @@ Con las probabilidades de arriba, las armas que llegan a +3 serían:
 | 3 | 61 % |
 | 4 | 75 % |
 | 5 | 85 % |
-
-Conviene un máximo de un fallo extra: con cinco queda muy poco riesgo. «Resistencia» puede significar también que cada fallo desgaste menos el núcleo, pero tener las dos cosas a la vez sería difícil de explicar.
 
 ## Propuesta: números para desmontar
 

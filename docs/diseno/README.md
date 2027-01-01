@@ -7,6 +7,7 @@ Juego de móvil de gestión: llevas una herrería, fabricas equipo y mandas expe
 | [concepto.md](concepto.md) | Qué es el juego y qué no es |
 | [bucle-principal.md](bucle-principal.md) | Qué hace el jugador y por qué quiere repetirlo |
 | [fabricacion.md](fabricacion.md) | Partes del arma, materiales, mejorar, desmontar y fusionar núcleos |
+| [progresion.md](progresion.md) | Inicio, midgame y endgame, y qué se desbloquea en cada etapa |
 | [expediciones.md](expediciones.md) | Preparación, resultado y botín |
 | [prototipo.md](prototipo.md) | Alcance de la primera fase |
 | [preguntas.md](preguntas.md) | Lo que falta por decidir, por orden de importancia |

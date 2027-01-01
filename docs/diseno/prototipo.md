@@ -26,7 +26,7 @@ El segundo amplía el alcance decidido, así que solo entra si Sergio lo aprueba
 - 1 tipo de arma, la espada, con hoja, mango y núcleo.
 - 4 materiales que sirvan para hoja y mango: 2 de rango bajo y 2 de rango alto.
 - 2 tiers de núcleo y 1 receta de fusión.
-- Mejorar y desmontar.
+- Mejorar y desmontar. El encantamiento queda fuera, porque es del midgame.
 
 ## Propuesta: arquitectura
 

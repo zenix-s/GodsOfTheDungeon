@@ -7,7 +7,7 @@
 3. **¿Qué aporta el mango?**
 4. **¿Se ve el resultado antes de forjar o se descubre?**
 5. **¿Qué se pierde cuando falla desmontar?** El núcleo, los materiales o ambos.
-6. **¿Los tres fallos son acumulados o seguidos, y el desgaste sigue en el núcleo recuperado?** También, qué permite aguantar más fallos: el mango, otro ingrediente o un encantamiento.
+6. **¿Los tres fallos son acumulados o seguidos, y el desgaste sigue en el núcleo recuperado?**
 7. **¿Cómo se consiguen los núcleos y las recetas de fusión?**
 8. **¿Cuántos rangos de material y cuántos tiers de núcleo hay?**
 9. **¿Las armaduras tienen también tres partes?**
@@ -19,11 +19,17 @@ Hay propuestas para las seis primeras y para las recetas en [fabricacion.md](fab
 10. **¿Qué hace que la mejor mezcla cambie de una vuelta a otra?** Opciones en [bucle-principal.md](bucle-principal.md).
 11. **¿Entra la tarjeta de encargo en la primera fase?** Ver [prototipo.md](prototipo.md).
 
+## Sobre la progresión
+
+12. **¿El encantamiento se pone antes de fallar o en cualquier momento?** Ver [fabricacion.md](fabricacion.md).
+13. **¿Qué queda al perder un arma del endgame?** Ver [progresion.md](progresion.md).
+14. **¿El tier del núcleo limita cuánto se puede mejorar?** Ver [progresion.md](progresion.md).
+
 ## Después
 
-12. **¿Qué se pierde si falla una expedición?** Ver [expediciones.md](expediciones.md).
-13. **¿Cuánto dura una expedición?** Puede resolverse al momento, por turnos o en tiempo real con el móvil apagado. Afecta a todo el ritmo del juego.
-14. **¿Quién va en las expediciones?** Aventureros con nombre y habilidades, o un grupo anónimo al que solo define su equipo.
-15. **¿Para qué sirven las herramientas?** Podrían determinar qué materiales se pueden recoger.
-16. **¿Qué significa conquistar la dungeon?** Vencer a un jefe final, dominarla zona a zona o llegar al fondo. También decide si el juego termina ahí o sigue con otra dungeon.
-17. **¿Se quiere ganar dinero con él?** Condiciona las esperas y la economía, así que conviene saberlo antes de equilibrar.
+15. **¿Qué se pierde si falla una expedición?** Ver [expediciones.md](expediciones.md).
+16. **¿Cuánto dura una expedición?** Puede resolverse al momento, por turnos o en tiempo real con el móvil apagado. Afecta a todo el ritmo del juego.
+17. **¿Quién va en las expediciones?** Aventureros con nombre y habilidades, o un grupo anónimo al que solo define su equipo.
+18. **¿Para qué sirven las herramientas?** Podrían determinar qué materiales se pueden recoger.
+19. **¿Qué significa conquistar la dungeon?** Vencer a un jefe final, dominarla zona a zona o llegar al fondo. También decide si el juego termina ahí o sigue con otra dungeon.
+20. **¿Se quiere ganar dinero con él?** Condiciona las esperas y la economía, así que conviene saberlo antes de equilibrar.
