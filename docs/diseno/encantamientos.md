@@ -6,7 +6,7 @@ Mecánica de midgame y endgame. No entra en la [primera fase del prototipo](prot
 
 - El tier del arma da **huecos para encantamientos**. Por ejemplo, un arma de tier 4 tendría cuatro.
 - Se pueden añadir **en cualquier momento**.
-- Ponerlos **tiene un precio**.
+- Ponerlos **tiene un precio**, que se paga con un **material raro**.
 - Uno de ellos es el de **protección**:
   - Protege el arma cuando falla una mejora, y cada fallo gasta una carga.
   - El número de cargas depende de la calidad del encantamiento.
@@ -27,7 +27,7 @@ Puede fallar por tres sitios:
 
 ## Propuesta: el precio sube con el arma
 
-Poner protección cuesta más cuanto más mejorada está el arma y cada vez que se repone en ella. Se puede salvar siempre, pero llega un punto en que sale mejor fabricar otra. Respeta que se pueda añadir en cualquier momento y evita la protección infinita.
+Poner protección cuesta más unidades del material raro cuanto más mejorada está el arma y cada vez que se repone en ella. Se puede salvar siempre, pero llega un punto en que sale mejor fabricar otra. Respeta que se pueda añadir en cualquier momento y evita la protección infinita.
 
 Alternativa: una sola protección por arma. Es más fácil de explicar, pero más rígida.
 

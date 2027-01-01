@@ -21,7 +21,7 @@ Hay propuestas para las seis primeras y para las recetas en [fabricacion.md](fab
 
 ## Sobre la progresión
 
-12. **¿Con qué se paga un encantamiento?** Con materiales o con dinero, que todavía no existe en el juego. Ver [encantamientos.md](encantamientos.md).
+12. **¿De dónde sale el material raro de los encantamientos?** Puede ser uno exclusivo para encantar o los mismos de rango alto que se usan para forjar.
 13. **¿Qué queda al perder un arma del endgame?** Ver [progresion.md](progresion.md).
 14. **¿El tier del núcleo limita cuánto se puede mejorar?** Ver [progresion.md](progresion.md).
 15. **¿Un fallo protegido deja intactos el contador y el núcleo?** Ver [encantamientos.md](encantamientos.md).
