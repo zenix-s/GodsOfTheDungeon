@@ -18,7 +18,7 @@ Puede fallar por tres sitios:
 
 ## Propuesta: el boss marca la etapa
 
-Las etapas no van por tiempo jugado, sino por los bosses vencidos. Cada uno abre una zona y, en algunos casos, una mecánica nueva: fusionar, encantar o un grupo más.
+Las etapas no van por tiempo jugado, sino por los bosses vencidos. Cada uno abre una zona y, en algunos casos, una mecánica nueva: fusionar, encantar o un ayudante más.
 
 ## Propuesta: el tier del núcleo marca cuánto se puede mejorar
 

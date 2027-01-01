@@ -4,12 +4,12 @@
 
 Forjas equipamiento para explorar y conquistar una dungeon.
 
-Llevas una herrería. Con lo que fabricas equipas a un grupo que farmea materiales sin parar en la zona de la dungeon que tú eliges. Con esos materiales forjas mejor equipo, vences al boss que cierra el paso y llegas a zonas de más nivel, hasta conquistarla.
+Llevas una herrería. Con lo que fabricas te equipas y farmeas materiales sin parar en la zona de la dungeon que elijas. Más adelante desbloqueas ayudantes, que farmean en zonas secundarias. Con esos materiales forjas mejor equipo, vences al boss que cierra el paso y llegas a zonas de más nivel, hasta conquistarla.
 
 ## Decidido
 
 - Es un juego de **móvil** (2026-12-25).
-- Es de **gestión**, no de acción: el jugador no controla a un personaje dentro de la dungeon (2026-12-25).
+- Es de **gestión**, no de acción: el jugador no mueve a un personaje dentro de la dungeon (2026-12-25).
 - Es un **idle incremental**: el farmeo es continuo y el jugador decide dónde (2027-01-01).
 - El centro del juego es la **herrería** (2026-12-25).
 - El objetivo es **explorar y conquistar una dungeon** (2026-12-26).

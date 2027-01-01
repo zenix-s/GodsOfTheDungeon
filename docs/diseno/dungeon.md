@@ -5,10 +5,12 @@ No entra en la [primera fase del prototipo](prototipo.md).
 ## Decidido
 
 - El farmeo es **continuo**, y el jugador decide **dónde** (2027-01-01).
+- El **personaje principal eres tú**, y puede ir a la zona más profunda si lo eliges (2027-01-01).
+- Después se desbloquean **ayudantes**, que se mandan a zonas secundarias (2027-01-01).
 - Para farmear en una zona de más nivel hay que vencer a un **boss** (2027-01-01).
 - Lo que se consigue son materiales para la herrería, y con mejor equipo se llega más lejos (2026-12-25).
 
-Las expediciones pasan de ser viajes sueltos, con ida y vuelta, a un grupo que farmea sin parar en una zona.
+Las expediciones pasan de ser viajes sueltos, con ida y vuelta, a personajes que farmean sin parar en una zona. Siguen siendo automáticos: el jugador elige el destino y el equipo, pero no los mueve.
 
 ## Qué funciona y qué puede fallar
 
@@ -35,18 +37,32 @@ El combate es automático, y las debilidades se ven antes de entrar. Con fuerza 
 
 ## Propuesta: perder contra un boss no quita nada
 
-El grupo vuelve a su zona y un resumen explica por qué: «No atravesaste el blindaje». Se puede repetir cuando se quiera.
+El personaje principal vuelve a su zona y un resumen explica por qué: «No atravesaste el blindaje». Se puede repetir cuando se quiera.
 
 - **A favor:** invita a probar mezclas. La pérdida ya está en la forja, al mejorar, y dos castigos distintos serían demasiado.
 - **En contra:** el boss pierde tensión. Si hace falta, puede pedir un objeto de entrada que se consigue farmeando.
 
 Sustituye a la propuesta anterior de que el equipo se dañara al fallar una expedición.
 
-## Propuesta: varios grupos, que se desbloquean
+## Propuesta: qué hace cada uno
 
-Se empieza con un grupo y algunos bosses dan otro. Con varios, «dónde farmeo» pasa a ser un reparto: uno por hierro, otro por araña. Además, las armas que ya no usa el grupo principal equipan a los demás.
+| | Personaje principal | Ayudantes |
+|---|---|---|
+| Dónde farmea | En cualquier zona abierta | En zonas abiertas, menos la más profunda |
+| Bosses | Se enfrenta a ellos | No participan |
+| Equipo | El mejor que tengas | Las armas que se te quedan cortas |
+| Ritmo | Completo | Menor, según su equipo |
 
-Alternativa: un solo grupo siempre. Es más simple en el móvil, pero las zonas bajas se abandonan antes.
+Así el principal marca el progreso y los ayudantes mantienen el suministro. Las armas viejas tienen una segunda vida antes de desmontarse.
+
+- **Pocos ayudantes.** Tres o cuatro como máximo: equipar a diez en el móvil sería trabajo. Un botón de «equipar lo mejor disponible» ayuda.
+- **Forjar no interrumpe el farmeo.** Aunque el principal esté en la dungeon, la herrería siempre está disponible. Si hubiera que elegir, la parte más divertida frenaría el progreso.
+
+## Propuesta: cada ayudante tiene una especialidad
+
+Uno rinde más con minerales, otro con materiales de bestias. Da un motivo para decidir a quién se manda y dónde, con un solo dato por ayudante.
+
+Alternativa: todos iguales. Es más simple, pero da lo mismo a quién se envía.
 
 ## Propuesta: con el juego cerrado se sigue farmeando
 

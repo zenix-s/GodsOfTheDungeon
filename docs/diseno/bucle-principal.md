@@ -19,7 +19,7 @@ Puede fallar por tres sitios:
 
 | Ritmo | Qué hace el jugador | Dónde está la decisión |
 |---|---|---|
-| **Pasivo** | Nada: el grupo farmea | En qué zona ponerlo |
+| **Pasivo** | Nada: el principal y los ayudantes farmean | En qué zona poner a cada uno |
 | **Activo** | Forja, mejora y se enfrenta a bosses | Qué mezcla sirve para este boss y cuándo arriesgar una mejora |
 
 Lo pasivo alimenta a lo activo. La fuerza abre camino, pero la mezcla correcta ahorra mucho tiempo: esa es la recompensa por pensar. Los detalles de zonas y bosses están en [dungeon.md](dungeon.md).
@@ -29,7 +29,7 @@ Lo pasivo alimenta a lo activo. La fuerza abre camino, pero la mezcla correcta a
 1. El jugador abre el juego y recoge lo farmeado.
 2. Forja o mejora con lo nuevo.
 3. Se enfrenta al boss, o ve qué le falta para vencerlo.
-4. Elige la zona que le da ese material y cierra el juego.
+4. Manda al principal o a un ayudante a por ese material y cierra el juego.
 
 ## Propuesta: automatizar lo que ya se domina
 

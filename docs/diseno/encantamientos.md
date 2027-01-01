@@ -56,6 +56,6 @@ Calculado con las probabilidades de mejora propuestas en [fabricacion.md](fabric
 
 - **Afinado:** más fuerza para un efecto que el arma ya tiene.
 - **Eco:** el efecto de la hoja se repite una vez con menos fuerza.
-- **Cosecha:** el grupo que lleva el arma farmea más materiales.
+- **Cosecha:** quien lleva el arma farmea más materiales.
 
 Quitar un encantamiento lo destruye, para que elegir importe.
