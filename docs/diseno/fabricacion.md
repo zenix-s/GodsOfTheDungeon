@@ -6,15 +6,20 @@
 
 - Se meten materiales en la forja en cantidades (x1, x2, x3...), y lo que se mete determina lo que sale.
 - Un arma tiene tres partes, y el material de cada una aporta cosas distintas:
-  - **Hoja.** Por ejemplo, con material de araña puede salir una hoja con veneno o que ralentiza.
+  - **Hoja.** Por ejemplo, con material de araña puede salir una hoja que envenena y ralentiza.
   - **Mango.**
   - **Núcleo.**
+
+**El material decide qué, el núcleo decide cuánto** (2027-01-01)
+
+- El **rango del material** decide qué efectos puede dar. En la hoja, uno de rango bajo solo llega a dar daño extra; uno de rango alto da daño, veneno y ralentización.
+- El **tier del núcleo** decide la cantidad de todos esos efectos, en el arma entera.
 
 **Qué se puede hacer con un arma** (2027-01-01)
 
 - Fabricarla, mejorarla o desmontarla.
 - Desmontarla devuelve cierta cantidad de materiales, el núcleo o ambas cosas.
-- Los núcleos se fusionan en otros de mayor calidad, si se tiene la receta.
+- Los núcleos se fusionan en otros de mayor calidad (tier), si se tiene la receta.
 - Las armas sirven para avanzar por la dungeon.
 
 **Otro equipo** (2026-12-25)
@@ -23,43 +28,58 @@
 
 ## Qué funciona y qué puede fallar
 
-Funciona porque cada material tiene tres usos posibles según la parte donde se ponga, así que pocos materiales dan muchas armas. Desmontar permite probar sin miedo, y fusionar da salida a los núcleos que sobran.
+Funciona porque cada pieza responde a una pregunta distinta, qué hace el arma y con cuánta fuerza, y eso se explica en una frase. También da sentido a fusionar: un núcleo mejor sube el arma entera.
 
-Puede fallar por dos sitios:
+Puede fallar por tres sitios:
 
-- **Que haya una combinación que siempre gane.** Si las tres partes solo suman daño, el jugador la encuentra una vez y deja de pensar. Cada parte necesita un papel propio.
+- **Que el rango alto siempre gane.** Si da lo mismo que el bajo y además veneno, los materiales de rango bajo dejan de servir en cuanto aparece otro mejor.
+- **Que solo importe el núcleo.** Como lo multiplica todo, lo lógico sería guardar los materiales hasta tener el mejor núcleo. Hace falta que los núcleos se recuperen y que fabricar con uno bajo compense.
 - **Que desmontar salga gratis.** Si devuelve todo, los materiales dejan de escasear y elegir no cuesta nada.
 
-## Propuesta: un papel para cada parte
+## Propuesta: la fuerza del núcleo se reparte
 
-| Parte | Decide | Ejemplo con material de araña |
-|---|---|---|
-| Hoja | Qué pasa al golpear | Envenena |
-| Mango | Cómo se maneja | Ataca más rápido |
-| Núcleo | La calidad del arma y una habilidad propia | Los enemigos envenenados van más lentos |
+El núcleo da una cantidad fija de puntos a cada parte, y los efectos de esa parte se los reparten. Ejemplo con una hoja y un núcleo que da 30 puntos:
 
-Así el mismo material es una elección distinta en cada sitio, y las partes se pueden combinar entre sí.
+| Material de la hoja | Daño | Veneno | Ralentización |
+|---|---|---|---|
+| Hierro, rango bajo | 30 | | |
+| Araña, rango alto | 10 | 10 | 10 |
+
+El rango alto da más variedad y el bajo concentra la fuerza, así que los dos siguen siendo útiles. Alternativa: que cada efecto reciba los 30 completos. Subir de rango se nota más, pero los materiales bajos quedan obsoletos.
 
 ## Propuesta: qué hace la cantidad
 
-Cada cantidad es un escalón del mismo efecto: x1 débil, x2 normal, x3 fuerte. El x3 cuesta el triple, pero no rinde el triple, para que repartir materiales también sea buena idea.
+Cada parte admite tres unidades y se pueden mezclar materiales. La cantidad decide el **reparto**, nunca la fuerza total, que es cosa del núcleo. Con los mismos 30 puntos:
 
-Alternativa: que la cantidad cambie el efecto (x1 ralentiza, x3 envenena). Hay más que descubrir, pero es más difícil de recordar.
+| Hoja | Daño | Veneno | Ralentización |
+|---|---|---|---|
+| Hierro x3 | 30 | | |
+| Hierro x2 + araña x1 | 23 | 3 | 3 |
+| Araña x3 | 10 | 10 | 10 |
+
+Cada unidad aporta 10 puntos, que se dividen entre sus efectos (los decimales se redondean, y por eso la fila mixta suma 29).
+
+- **A favor:** x1, x2 y x3 tienen un papel propio y las mezclas dan muchas armas.
+- **En contra:** hay que enseñar el reparto en pantalla mientras se eligen los materiales.
+- **Alternativa más simple:** la cantidad es solo el precio, por ejemplo «una hoja cuesta 3 unidades del mismo material». Se entiende al instante, pero no hay mezclas.
+
+## Propuesta: hoja y mango con papeles distintos
+
+La hoja decide qué pasa al golpear (daño, veneno, ralentización). El mango decide cómo se maneja (velocidad, precisión, críticos). Así un mismo material es una elección distinta en cada sitio.
 
 ## Propuesta: resultado fijo que se descubre
 
-La misma mezcla da siempre lo mismo. La primera vez el efecto aparece como «?», y al forjarla queda apuntado en un recetario.
+La misma mezcla da siempre lo mismo. La primera vez que se usa un material en una parte, sus efectos aparecen como «?», y al forjar quedan apuntados en un recetario.
 
 - **A favor:** hay sorpresa al experimentar y se puede planificar después.
 - **En contra:** cuando se conoce todo, o se consulta en internet, la sorpresa se acaba.
-- **Alternativa, resultado al azar:** siempre hay sorpresa, pero gastar un material raro y que salga lo que no querías frustra, y no se puede preparar una expedición con seguridad.
 
 ## Propuesta: desmontar y fusionar
 
 - Desmontar devuelve la mitad de los materiales, redondeando hacia abajo, y siempre el núcleo.
-- Fusionar gasta tres núcleos iguales y da uno de la calidad siguiente. Los núcleos que se recuperan tienen así un uso.
+- Fusionar gasta tres núcleos del mismo tier y da uno del siguiente.
 - Las recetas de fusión se consiguen en la dungeon, lo que da otro motivo para avanzar.
 
 ## Propuesta: mejorar
 
-Mejorar sube el escalón de una parte (de x1 a x2) pagando la diferencia. No añade reglas nuevas y el arma conserva su identidad. Para cambiar de material, se desmonta.
+Mejorar cambia el núcleo del arma por otro de tier más alto, y el anterior se recupera. Sube toda el arma sin añadir reglas nuevas, y conserva su identidad. Para cambiar de material, se desmonta.
