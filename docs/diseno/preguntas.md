@@ -21,15 +21,18 @@ Hay propuestas para las seis primeras y para las recetas en [fabricacion.md](fab
 
 ## Sobre la progresión
 
-12. **¿El encantamiento se pone antes de fallar o en cualquier momento?** Ver [fabricacion.md](fabricacion.md).
+12. **¿Con qué se paga un encantamiento?** Con materiales o con dinero, que todavía no existe en el juego. Ver [encantamientos.md](encantamientos.md).
 13. **¿Qué queda al perder un arma del endgame?** Ver [progresion.md](progresion.md).
 14. **¿El tier del núcleo limita cuánto se puede mejorar?** Ver [progresion.md](progresion.md).
+15. **¿Un fallo protegido deja intactos el contador y el núcleo?** Ver [encantamientos.md](encantamientos.md).
+16. **¿Cómo se consiguen los encantamientos y su calidad?**
+17. **¿Se puede reponer la protección sin límite?** Ver [encantamientos.md](encantamientos.md).
 
 ## Después
 
-15. **¿Qué se pierde si falla una expedición?** Ver [expediciones.md](expediciones.md).
-16. **¿Cuánto dura una expedición?** Puede resolverse al momento, por turnos o en tiempo real con el móvil apagado. Afecta a todo el ritmo del juego.
-17. **¿Quién va en las expediciones?** Aventureros con nombre y habilidades, o un grupo anónimo al que solo define su equipo.
-18. **¿Para qué sirven las herramientas?** Podrían determinar qué materiales se pueden recoger.
-19. **¿Qué significa conquistar la dungeon?** Vencer a un jefe final, dominarla zona a zona o llegar al fondo. También decide si el juego termina ahí o sigue con otra dungeon.
-20. **¿Se quiere ganar dinero con él?** Condiciona las esperas y la economía, así que conviene saberlo antes de equilibrar.
+18. **¿Qué se pierde si falla una expedición?** Ver [expediciones.md](expediciones.md).
+19. **¿Cuánto dura una expedición?** Puede resolverse al momento, por turnos o en tiempo real con el móvil apagado. Afecta a todo el ritmo del juego.
+20. **¿Quién va en las expediciones?** Aventureros con nombre y habilidades, o un grupo anónimo al que solo define su equipo.
+21. **¿Para qué sirven las herramientas?** Podrían determinar qué materiales se pueden recoger.
+22. **¿Qué significa conquistar la dungeon?** Vencer a un jefe final, dominarla zona a zona o llegar al fondo. También decide si el juego termina ahí o sigue con otra dungeon.
+23. **¿Se quiere ganar dinero con él?** Condiciona las esperas y la economía, así que conviene saberlo antes de equilibrar.

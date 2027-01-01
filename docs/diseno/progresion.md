@@ -4,7 +4,7 @@
 
 - **Al principio** se avanza rápido y muchas armas son de usar y tirar.
 - **En el endgame** las mejoras tienen verdadera relevancia: un fallo puede ser la diferencia entre perder mucho rato de farmeo o tener un arma que impulse el progreso.
-- El **encantamiento** que ayuda a aguantar más fallos se desbloquea más adelante, entre el midgame y el endgame. Ver [fabricacion.md](fabricacion.md).
+- El **encantamiento** que ayuda a aguantar más fallos se desbloquea más adelante, entre el midgame y el endgame. Ver [encantamientos.md](encantamientos.md).
 
 ## Qué funciona y qué puede fallar
 
@@ -21,8 +21,8 @@ Puede fallar por tres sitios:
 | Etapa | Núcleo | Mejora máxima | Qué se aprende |
 |---|---|---|---|
 | Inicio | Tier 1 | +1 | Forjar, desmontar y que una mejora puede fallar |
-| Midgame | Tier 2 | +3 | Plantarse a tiempo, fusionar núcleos y los primeros encantamientos |
-| Endgame | Tier 3 | +5 | Apostar con armas que cuestan mucho |
+| Midgame | Tiers 2 y 3 | +3 | Plantarse a tiempo, fusionar núcleos y los primeros encantamientos |
+| Endgame | Tier 4 | +5 | Apostar con armas que cuestan mucho |
 
 Las armas del principio se descartan solas, porque su techo es bajo, y el riesgo se aprende cuando perder no importa. Es una sola regla para las tres etapas. Las probabilidades de +4 y +5 están por definir.
 
