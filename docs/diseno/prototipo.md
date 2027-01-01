@@ -14,9 +14,24 @@ El código está en el [PR 2](https://github.com/zenix-s/GodsOfTheDungeon/pull/2
 
 Puede demostrar si fabricar se entiende y resulta agradable en una pantalla de móvil. No puede demostrar si el juego divierte: sin un sitio donde usar el equipo, no hay motivo para elegir una pieza en lugar de otra.
 
-## Después de la forja
+## Segunda fase: una zona y un boss
 
-Como el juego es un idle incremental, la segunda fase natural es añadir una zona que dé materiales sola y un boss que pruebe el arma. Es el mínimo para saber si el juego engancha. **Propuesta**, pendiente de que Sergio lo pida.
+**Decidido** (2027-01-01): el prototipo añade una zona que farmea sola y un boss. Lo que sigue es la propuesta para hacerlo con lo mínimo.
+
+- **Dos zonas.** La primera está abierta. La segunda se abre al vencer al boss y da materiales de más rango.
+- **Solo el personaje principal**, con un arma equipada. El ritmo de farmeo depende de la fuerza del arma. Sin arma también se farmea, más despacio, para que nadie se quede bloqueado.
+- **Un boss: el gólem.** Es un combate automático con tiempo límite. Su blindaje reduce el daño, y el efecto de perforar lo atraviesa. Perforar se consigue con materiales de la primera zona.
+- **La debilidad se ve antes de entrar**, y al perder se explica por qué. Perder no quita nada.
+- **Farmeo con el juego cerrado**, hasta 8 horas, con un resumen al volver.
+- El farmeo sustituye al botón de materiales de prueba.
+
+Quedan fuera los ayudantes, el gacha, los encantamientos, las armaduras y otros bosses.
+
+La fase sale bien si:
+
+- El gólem cae en la primera sesión, en unos 10 minutos.
+- Con perforar se vence bastante antes que a fuerza bruta, pero la fuerza bruta también acaba funcionando.
+- Después de ganar apetece forjar algo con los materiales nuevos.
 
 ## Propuesta: dos añadidos pequeños
 
