@@ -1,6 +1,7 @@
 // Reglas de la forja. Funciones puras: reciben el estado y devuelven uno nuevo, sin conocer el HTML.
+// El azar entra como parámetro (un número de 0 a 1), así cada caso se puede probar.
 // estado: {materiales, nucleos: {'igneo:comun': n}, recetas: [id], armas: [arma], siguienteId}
-// arma:   {id, hoja: {material: n}, mango: {material: n}, nucleo: 'igneo:comun', mejoras, gastado: {material: n}}
+// arma:   {id, hoja: {material: n}, mango: {material: n}, nucleo: 'igneo:comun', mejoras, desgaste, gastado: {material: n}}
 (function (raiz) {
   const Forja = (raiz.Forja = raiz.Forja || {});
   const C = Forja.contenido || require('./contenido.js').contenido;
@@ -71,7 +72,7 @@
     const motivo = pega(estado, plano);
     exigir(!motivo, motivo);
     const gastado = sumar(plano.hoja, plano.mango);
-    const arma = { id: estado.siguienteId, hoja: { ...plano.hoja }, mango: { ...plano.mango }, nucleo: plano.nucleo, mejoras: 0, gastado };
+    const arma = { id: estado.siguienteId, hoja: { ...plano.hoja }, mango: { ...plano.mango }, nucleo: plano.nucleo, mejoras: 0, desgaste: 0, gastado };
     return {
       ...estado,
       materiales: sumar(estado.materiales, gastado, -1),
@@ -91,15 +92,26 @@
     mejoras: arma.mejoras + 1,
   });
 
-  function mejorar(estado, id, parte, material) {
+  const exitoMejora = arma => A.exitoMejora[arma.mejoras];
+  const desgaste = arma => arma.desgaste || 0;
+  const perdidaNucleo = arma => A.perdidaNucleo[Math.min(desgaste(arma), A.perdidaNucleo.length - 1)];
+
+  // Si falla, se pierde el material y el núcleo se desgasta. Con demasiados fallos, el arma se desmonta.
+  // Devuelve {estado, exito, desmontada}; desmontada es lo recuperado, o null si el arma sigue entera.
+  function mejorar(estado, id, parte, material, azar, azarNucleo) {
     const arma = buscar(estado, id), n = costeMejora(arma);
     exigir(n, 'Ya está al máximo');
     exigir(parte === 'hoja' || parte === 'mango', 'Solo se mejoran la hoja y el mango');
-    return {
+    const exito = azar < exitoMejora(arma);
+    const nueva = exito ? conMejora(arma, parte, material) : { ...arma, desgaste: desgaste(arma) + 1 };
+    const siguiente = {
       ...estado,
       materiales: sumar(estado.materiales, { [material]: n }, -1),
-      armas: estado.armas.map(a => (a.id === id ? conMejora(a, parte, material) : a)),
+      armas: estado.armas.map(a => (a.id === id ? nueva : a)),
     };
+    if (desgaste(nueva) < A.maxFallos) return { estado: siguiente, exito, desmontada: null };
+    const fin = desmontar(siguiente, id, azarNucleo);
+    return { estado: fin.estado, exito, desmontada: fin.recuperado };
   }
 
   // Reparte lo recuperado entre los materiales gastados, empezando por los más abundantes.
@@ -107,16 +119,21 @@
     const unidades = Object.entries(arma.gastado).sort((a, b) => b[1] - a[1]).flatMap(([id, n]) => Array(n).fill(id));
     const n = Math.floor(unidades.length * A.recuperado), vuelve = {};
     for (let i = 0; i < n; i++) { const id = unidades[Math.floor((i * unidades.length) / n)]; vuelve[id] = (vuelve[id] || 0) + 1; }
-    return { materiales: vuelve, nucleo: arma.nucleo };
+    return vuelve;
   }
 
-  function desmontar(estado, id) {
-    const vuelve = recuperar(buscar(estado, id));
+  // Los materiales vuelven siempre; el núcleo puede romperse, y más cuanto más desgastado esté.
+  function desmontar(estado, id, azar) {
+    const arma = buscar(estado, id), materiales = recuperar(arma);
+    const nucleo = azar < perdidaNucleo(arma) ? null : arma.nucleo;
     return {
-      ...estado,
-      materiales: sumar(estado.materiales, vuelve.materiales),
-      nucleos: sumar(estado.nucleos, { [vuelve.nucleo]: 1 }),
-      armas: estado.armas.filter(a => a.id !== id),
+      recuperado: { materiales, nucleo },
+      estado: {
+        ...estado,
+        materiales: sumar(estado.materiales, materiales),
+        nucleos: nucleo ? sumar(estado.nucleos, { [nucleo]: 1 }) : estado.nucleos,
+        armas: estado.armas.filter(a => a.id !== id),
+      },
     };
   }
 
@@ -144,6 +161,6 @@
     };
   }
 
-  Forja.reglas = { total, partirNucleo, estadoInicial, adaptar, calcular, pega, forjar, costeMejora, conMejora, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, recibirBotin };
+  Forja.reglas = { total, partirNucleo, estadoInicial, adaptar, calcular, pega, forjar, costeMejora, exitoMejora, desgaste, perdidaNucleo, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, recibirBotin };
   if (typeof module !== 'undefined') module.exports = Forja.reglas;
 })(globalThis);

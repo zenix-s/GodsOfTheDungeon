@@ -8,7 +8,10 @@
       fuerza: 10, // puntos de cada unidad con tier 1, a repartir entre los efectos del material
       huecos: { hoja: 3, mango: 2 },
       maxMejoras: 3, // la mejora número n cuesta n unidades del material elegido
-      recuperado: 0.5, // parte de los materiales que vuelve al desmontar; el núcleo vuelve siempre
+      recuperado: 0.5, // parte de los materiales que vuelve al desmontar
+      exitoMejora: [0.8, 0.6, 0.4], // primera, segunda y tercera mejora
+      maxFallos: 3, // fallos acumulados en un arma; al llegar, se desmonta sola
+      perdidaNucleo: [0.1, 0.3, 0.6, 0.8], // al desmontar, según los fallos que arrastra el núcleo
     },
 
     partes: {

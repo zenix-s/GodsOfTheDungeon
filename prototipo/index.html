@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Prototipo de la forja</title>
-<meta name="claude:search" content="Prototipo jugable de una herrería para móvil, en español. Se juntan componentes con cantidades en la hoja, el mango y el núcleo de una espada, el rango del material decide qué efectos da y el tier del núcleo cuánta cantidad. Las armas se mejoran o se desmontan, y los núcleos se fusionan con recetas. Taller ilustrado de ladrillo rojo con fuego y yunque. Juego de gestión y fabricación por componentes.">
+<meta name="claude:search" content="Prototipo jugable de una herrería para móvil, en español. Se juntan componentes con cantidades en la hoja, el mango y el núcleo de una espada, el rango del material decide qué efectos da y el tier del núcleo cuánta cantidad. Las armas se mejoran o se desmontan con riesgo de fallo, y los núcleos se fusionan con recetas. Taller ilustrado de ladrillo rojo con fuego y yunque. Juego de gestión y fabricación por componentes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@600&display=swap">
 <link rel="stylesheet" href="estilo.css">
@@ -44,7 +44,7 @@
 <dialog id="ficha" aria-labelledby="fichaTitulo">
   <canvas id="fichaDibujo"></canvas>
   <h2 class="titulo" id="fichaTitulo"></h2>
-  <div class="resumen"><b id="fichaDano"></b><ul class="efectos" id="fichaEfectos"></ul></div>
+  <div class="resumen" id="fichaResumen"><b id="fichaDano"></b><ul class="efectos" id="fichaEfectos"></ul></div>
   <div id="fichaCuerpo"></div>
 </dialog>
 <script src="contenido.js"></script>

@@ -20,7 +20,7 @@
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ estado, sonido, plano })); } catch { /* sin almacenamiento se juega igual */ } };
 
   let pestana = 'forja', parte = 'hoja', forjando = null, golpes = 0;
-  let ficha = null; // {id, modo: 'ver' | 'mejorar' | 'desmontar', parte, nueva}
+  let ficha = null; // {id, modo: 'ver' | 'mejorar' | 'desmontar' | 'fin', parte, mensaje, arma, recuperado}
 
   let audio;
   function sonar(tonos, tipo, paso = 0) {
@@ -57,6 +57,7 @@
   const efectosHtml = ef => Object.entries(ef).map(([n, v]) => `<li>${n} <b>${v}</b></li>`).join('');
   const lista = cosas => Object.entries(cosas).map(([id, n]) => `<li>${iconoMaterial(id)}x${n} ${C.materiales[id].nombre}</li>`).join('');
   const queHace = (id, p) => C.materiales[id][p].map((e, i) => (i ? e.toLowerCase() : e)).join(', ');
+  const porciento = x => `${Math.round(x * 100)} %`;
   const rango = id => `Rango ${C.materiales[id].rango}`;
 
   function pintarForja() {
@@ -106,28 +107,39 @@
   }
 
   function pintarFicha() {
-    const arma = ficha && estado.armas.find(a => a.id === ficha.id);
+    const arma = ficha && (ficha.arma || estado.armas.find(a => a.id === ficha.id)); // ficha.arma: la que acaba de desmontarse
     if (!arma) { $('ficha').close(); return; }
     const v = R.calcular(arma), n = R.costeMejora(arma);
-    $('fichaTitulo').textContent = v.nombre + (arma.mejoras ? ` +${arma.mejoras}` : '');
+    $('fichaTitulo').textContent = ficha.modo === 'fin' ? 'Arma desmontada' : v.nombre + (arma.mejoras ? ` +${arma.mejoras}` : '');
     $('fichaDano').textContent = `Daño ${v.dano}`;
     $('fichaEfectos').innerHTML = efectosHtml(v.efectos);
+    $('fichaDibujo').hidden = $('fichaResumen').hidden = ficha.modo === 'fin';
+    const mensaje = ficha.mensaje ? `<p class="mensaje ${ficha.mensaje.tipo}" role="status">${ficha.mensaje.texto}</p>` : '';
+    const fallos = R.desgaste(arma), maxFallos = C.ajustes.maxFallos;
+    const marcas = `<span class="desgaste">Desgaste ${Array.from({ length: maxFallos }, (_, i) => `<i class="${i < fallos ? 'roto' : ''}"></i>`).join('')}<span>${fallos} de ${maxFallos}</span></span>`;
     let html = '';
-    if (ficha.modo === 'ver') {
-      html = `<dl><dt>Hoja</dt><dd><ul class="cosas">${lista(arma.hoja)}</ul></dd><dt>Mango</dt><dd><ul class="cosas">${lista(arma.mango)}</ul></dd><dt>Núcleo</dt><dd><ul class="cosas"><li>${iconoNucleo(arma.nucleo)}${nombreNucleo(arma.nucleo)}</li></ul></dd></dl>
+    if (ficha.modo === 'fin') {
+      const { materiales, nucleo } = ficha.recuperado, hay = R.total(materiales) > 0;
+      html = `<p class="mensaje ${nucleo ? 'bien' : 'mal'}">${nucleo ? 'El núcleo ha aguantado.' : `El ${nombreNucleo(ficha.arma.nucleo).toLowerCase()} se ha roto.`}</p>
+        <p>${nucleo || hay ? 'Recuperas:' : 'No has recuperado nada.'}</p><ul class="cosas">${nucleo ? `<li>${iconoNucleo(nucleo)}${nombreNucleo(nucleo)}</li>` : ''}${lista(materiales)}</ul>
+        <button type="button" class="principal" data-cerrar>Seguir</button>`;
+    } else if (ficha.modo === 'ver') {
+      html = `<dl><dt>Hoja</dt><dd><ul class="cosas">${lista(arma.hoja)}</ul></dd><dt>Mango</dt><dd><ul class="cosas">${lista(arma.mango)}</ul></dd><dt>Núcleo</dt><dd><ul class="cosas"><li>${iconoNucleo(arma.nucleo)}${nombreNucleo(arma.nucleo)}</li></ul>${marcas}</dd></dl>
         <div class="acciones"><button type="button" class="principal" data-modo="mejorar" ${n ? '' : 'disabled'}>${n ? 'Mejorar' : 'Mejorada al máximo'}</button><button type="button" class="segundo" data-modo="desmontar">Desmontar</button></div>
         <button type="button" class="segundo" data-cerrar>Cerrar</button>`;
     } else if (ficha.modo === 'mejorar') {
       html = `<p>Añade un componente más. La mejora ${arma.mejoras + 1} de ${C.ajustes.maxMejoras} gasta ${n} del material que elijas.</p>
+        <p class="riesgo"><b>${porciento(R.exitoMejora(arma))} de éxito.</b> Si falla, pierdes el material y el núcleo se desgasta${fallos === maxFallos - 1 ? '. <b>Otro fallo desmonta el arma.</b>' : `. Al fallo ${maxFallos}, el arma se desmonta.`}</p>${marcas}
         <div class="dos">${['hoja', 'mango'].map(p => `<button type="button" data-fparte="${p}" aria-pressed="${ficha.parte === p}">${C.partes[p].nombre}</button>`).join('')}</div>
         <div class="estante">${Object.entries(C.materiales).map(([id, m]) => `<div><button type="button" data-mejora="${id}" ${estado.materiales[id] < n ? 'disabled' : ''}>${iconoMaterial(id)}<b>${m.nombre}</b><small>${queHace(id, ficha.parte)}</small><em>${rango(id)}. Gasta ${n} de ${estado.materiales[id]}</em></button></div>`).join('')}</div>
         <button type="button" class="segundo" data-modo="ver">Volver</button>`;
     } else {
-      const r = R.recuperar(arma);
-      html = `<p>Pierdes el arma y recuperas el núcleo y la mitad de los materiales:</p><ul class="cosas"><li>${iconoNucleo(r.nucleo)}${nombreNucleo(r.nucleo)}</li>${lista(r.materiales)}</ul>
+      const pierde = R.perdidaNucleo(arma), materiales = R.recuperar(arma);
+      html = `<p>Pierdes el arma y recuperas la mitad de los materiales${R.total(materiales) ? ':' : ', que aquí es menos de uno.'}</p><ul class="cosas">${lista(materiales)}</ul>
+        <p class="riesgo"><b>${porciento(pierde)} de perder el núcleo.</b> ${fallos ? 'El desgaste ha subido el riesgo.' : 'Cada mejora fallida sube el riesgo.'}</p>${marcas}
         <div class="acciones"><button type="button" class="principal" data-desmontar>Desmontar</button><button type="button" class="segundo" data-modo="ver">Conservarla</button></div>`;
     }
-    $('fichaCuerpo').innerHTML = html;
+    $('fichaCuerpo').innerHTML = mensaje + html;
     if (!$('ficha').open) $('ficha').showModal();
     E.miniatura($('fichaDibujo'), arma);
   }
@@ -164,6 +176,12 @@
     ficha = { id: nuevo.armas[0].id, modo: 'ver', parte: 'hoja' }; pintarFicha();
   }
 
+  function mostrarRestos(arma, recuperado) {
+    ficha = { modo: 'fin', arma, recuperado };
+    recuperado.nucleo ? sonidos.fin() : sonidos.romper();
+    pintarFicha();
+  }
+
   // Un solo manejador: cada botón dice en sus datos qué orden lanza.
   const ordenes = {
     pestana: v => { pestana = v; $('aviso').classList.remove('visible'); pintar(); },
@@ -173,10 +191,23 @@
     nucleo: k => { plano = { ...plano, nucleo: plano.nucleo === k ? null : k }; sonidos.poner(); guardar(); pintar(); },
     arma: id => { ficha = { id: +id, modo: 'ver', parte: 'hoja' }; pintarFicha(); },
     fusionar: id => { cambiar(R.fusionar(estado, id)); sonidos.fin(); const r = C.recetas[id]; avisar(`Has creado un ${nombreNucleo(`${r.nucleo}:${r.a}`).toLowerCase()}`); },
-    modo: m => { ficha.modo = m; pintarFicha(); },
-    fparte: p => { ficha.parte = p; pintarFicha(); },
-    mejora: id => { cambiar(R.mejorar(estado, ficha.id, ficha.parte, id)); ficha.modo = 'ver'; sonidos.golpe(); pintarFicha(); },
-    desmontar: () => { cambiar(R.desmontar(estado, ficha.id)); ficha = null; $('ficha').close(); sonidos.romper(); avisar('Arma desmontada: núcleo y materiales recuperados'); },
+    modo: m => { ficha.modo = m; ficha.mensaje = null; pintarFicha(); },
+    fparte: p => { ficha.parte = p; ficha.mensaje = null; pintarFicha(); },
+    mejora: id => {
+      const arma = estado.armas.find(a => a.id === ficha.id);
+      const r = R.mejorar(estado, ficha.id, ficha.parte, id, Math.random(), Math.random());
+      cambiar(r.estado);
+      if (r.desmontada) return mostrarRestos(arma, r.desmontada);
+      ficha.mensaje = r.exito ? { tipo: 'bien', texto: 'Mejora conseguida.' } : { tipo: 'mal', texto: 'La mejora ha fallado y el núcleo se ha desgastado.' };
+      ficha.modo = 'ver';
+      r.exito ? sonidos.golpe() : sonidos.romper();
+      pintarFicha();
+    },
+    desmontar: () => {
+      const arma = estado.armas.find(a => a.id === ficha.id);
+      const r = R.desmontar(estado, ficha.id, Math.random());
+      cambiar(r.estado); mostrarRestos(arma, r.recuperado);
+    },
     cerrar: () => $('ficha').close(),
   };
   document.addEventListener('click', ev => {

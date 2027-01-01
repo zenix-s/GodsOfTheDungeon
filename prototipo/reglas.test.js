@@ -46,17 +46,45 @@ test('no se forja sin todas las partes, sin hueco o sin materiales', () => {
 test('cada mejora suma una unidad, cuesta más y hay un máximo', () => {
   let e = conArma();
   const habia = e.materiales.colmillo = 10;
-  for (let i = 0; i < 3; i++) e = R.mejorar(e, 1, 'hoja', 'colmillo');
+  for (let i = 0; i < 3; i++) e = R.mejorar(e, 1, 'hoja', 'colmillo', 0).estado;
   assert.equal(R.calcular(e.armas[0]).efectos.Sangrado, 15);
   assert.equal(e.materiales.colmillo, habia - 6);
-  assert.throws(() => R.mejorar(e, 1, 'hoja', 'colmillo'));
+  assert.throws(() => R.mejorar(e, 1, 'hoja', 'colmillo', 0));
 });
 
-test('desmontar devuelve el núcleo y la mitad de los materiales', () => {
-  const e = R.desmontar(conArma(), 1);
+test('una mejora fallida gasta el material y desgasta el núcleo, sin tocar el arma', () => {
+  const e = conArma(), r = R.mejorar(e, 1, 'hoja', 'hierro', 0.99);
+  assert.equal(r.exito, false);
+  assert.equal(r.desmontada, null);
+  assert.equal(r.estado.materiales.hierro, e.materiales.hierro - 1);
+  assert.deepEqual(r.estado.armas[0], { ...e.armas[0], desgaste: 1 });
+});
+
+test('al tercer fallo el arma se desmonta, aunque haya habido aciertos entre medias', () => {
+  let e = conArma(), r;
+  for (const azar of [0.99, 0, 0.99, 0.99]) { r = R.mejorar(e, 1, 'hoja', 'hierro', azar, 0.69); e = r.estado; }
+  assert.equal(e.armas.length, 0);
+  assert.equal(r.desmontada.nucleo, null);
+});
+
+test('el desgaste sube la probabilidad de perder el núcleo', () => {
+  const e = conArma(), gastada = { ...e, armas: [{ ...e.armas[0], desgaste: 2 }] };
+  assert.equal(R.desmontar(e, 1, 0.4).recuperado.nucleo, 'igneo:comun');
+  assert.equal(R.desmontar(gastada, 1, 0.4).recuperado.nucleo, null);
+});
+
+test('un arma guardada sin desgaste cuenta como nueva', () => {
+  const e = conArma(); delete e.armas[0].desgaste;
+  assert.equal(R.perdidaNucleo(e.armas[0]), C.ajustes.perdidaNucleo[0]);
+  assert.equal(R.mejorar(e, 1, 'hoja', 'hierro', 0.99).estado.armas[0].desgaste, 1);
+});
+
+test('desmontar devuelve la mitad de los materiales, y el núcleo si aguanta', () => {
+  const { estado: e } = R.desmontar(conArma(), 1, 0.5);
   assert.equal(e.armas.length, 0);
   assert.deepEqual(e.nucleos, R.estadoInicial().nucleos);
   assert.equal(R.total(e.materiales), R.total(R.estadoInicial().materiales) - 2);
+  assert.equal(R.desmontar(conArma(), 1, 0.05).estado.nucleos['igneo:comun'], 3);
 });
 
 test('fusionar pide receta y núcleos suficientes', () => {
@@ -72,4 +100,6 @@ test('los datos cuadran: el rango limita los efectos y cada receta existe', () =
   for (const m of Object.values(C.materiales)) for (const p of ['hoja', 'mango']) assert.equal(m[p].length, m.rango, m.nombre);
   for (const m of Object.values(C.materiales)) assert.ok(m.hoja.includes('Daño'));
   for (const r of Object.values(C.recetas)) assert.ok(C.nucleos[r.nucleo] && C.calidades[r.de] && C.calidades[r.a]);
+  assert.equal(C.ajustes.exitoMejora.length, C.ajustes.maxMejoras);
+  assert.equal(C.ajustes.perdidaNucleo.length, C.ajustes.maxFallos + 1);
 });
