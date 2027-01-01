@@ -5,26 +5,27 @@
 
   Forja.contenido = {
     ajustes: {
-      danoBase: 4,
+      fuerza: 10, // puntos de cada unidad con tier 1, a repartir entre los efectos del material
       huecos: { hoja: 3, mango: 2 },
       maxMejoras: 3, // la mejora número n cuesta n unidades del material elegido
       recuperado: 0.5, // parte de los materiales que vuelve al desmontar; el núcleo vuelve siempre
     },
 
     partes: {
-      hoja: { nombre: 'Hoja', pista: 'Daño y lo que le pasa al enemigo' },
-      mango: { nombre: 'Mango', pista: 'Lo que gana quien la empuña' },
-      nucleo: { nombre: 'Núcleo', pista: 'El poder del arma. Su calidad multiplica el daño' },
+      hoja: { nombre: 'Hoja', pista: 'Más rango da más efectos, pero se reparten la fuerza' },
+      mango: { nombre: 'Mango', pista: 'Ventajas para quien la empuña, también repartidas' },
+      nucleo: { nombre: 'Núcleo', pista: 'Su tier multiplica todo lo demás' },
     },
 
-    // Cada unidad suma un nivel de su efecto. El efecto depende de la parte en la que se usa.
+    // El rango decide cuántos efectos distintos puede dar un material: con rango 1, solo uno.
+    // Cada unidad reparte la misma fuerza entre sus efectos: poco rango concentra, mucho rango diversifica.
     materiales: {
-      hierro: { nombre: 'Hierro', color: '#b9c3cf', dano: 5, hoja: null, mango: 'Bloqueo' },
-      roble: { nombre: 'Roble', color: '#b9773f', dano: 1, hoja: 'Aturdir', mango: 'Aguante' },
-      glandula: { nombre: 'Glándula de araña', color: '#a9dc45', dano: 2, hoja: 'Veneno', mango: 'Antídoto' },
-      seda: { nombre: 'Seda de araña', color: '#e9e4f5', dano: 1, hoja: 'Lentitud', mango: 'Rapidez' },
-      colmillo: { nombre: 'Colmillo de lobo', color: '#f2dfae', dano: 3, hoja: 'Sangrado', mango: 'Crítico' },
-      hueso: { nombre: 'Hueso antiguo', color: '#d8a9a0', dano: 2, hoja: 'Perforar', mango: 'Furia' },
+      hierro: { nombre: 'Hierro', rango: 1, color: '#b9c3cf', hoja: ['Daño'], mango: ['Bloqueo'] },
+      roble: { nombre: 'Roble', rango: 1, color: '#b9773f', hoja: ['Daño'], mango: ['Aguante'] },
+      colmillo: { nombre: 'Colmillo de lobo', rango: 2, color: '#f2dfae', hoja: ['Daño', 'Sangrado'], mango: ['Crítico', 'Bloqueo'] },
+      hueso: { nombre: 'Hueso antiguo', rango: 2, color: '#d8a9a0', hoja: ['Daño', 'Perforar'], mango: ['Furia', 'Aguante'] },
+      arana: { nombre: 'Aguijón de araña', rango: 3, color: '#a9dc45', hoja: ['Daño', 'Veneno', 'Lentitud'], mango: ['Rapidez', 'Antídoto', 'Crítico'] },
+      cuerno: { nombre: 'Cuerno oscuro', rango: 3, color: '#b07be0', hoja: ['Daño', 'Aturdir', 'Perforar'], mango: ['Furia', 'Aguante', 'Bloqueo'] },
     },
 
     nucleos: {
@@ -33,10 +34,11 @@
       vampirico: { nombre: 'Núcleo vampírico', color: '#ff4f7b', efecto: 'Robo de vida', apellido: 'vampírica' },
     },
 
+    // El tier del núcleo multiplica todo lo que dan la hoja, el mango y el propio núcleo.
     calidades: {
-      comun: { nombre: 'Común', nivel: 1, factor: 1 },
-      raro: { nombre: 'Raro', nivel: 2, factor: 1.25 },
-      epico: { nombre: 'Épico', nivel: 3, factor: 1.6 },
+      comun: { nombre: 'Tier 1', nivel: 1, factor: 1 },
+      raro: { nombre: 'Tier 2', nivel: 2, factor: 2 },
+      epico: { nombre: 'Tier 3', nivel: 3, factor: 3 },
     },
 
     recetas: {
@@ -48,17 +50,17 @@
       'vampirico-epico': { nucleo: 'vampirico', de: 'raro', a: 'epico', cantidad: 3 },
     },
 
-    apodos: { Aturdir: 'contundente', Veneno: 'venenosa', Lentitud: 'pegajosa', Sangrado: 'sangrienta', Perforar: 'perforante' },
+    apodos: { Aturdir: 'contundente', Veneno: 'venenosa', Sangrado: 'sangrienta', Perforar: 'perforante' },
 
     inicial: {
-      materiales: { hierro: 8, roble: 6, glandula: 4, seda: 4, colmillo: 4, hueso: 4 },
+      materiales: { hierro: 8, roble: 6, colmillo: 4, hueso: 4, arana: 3, cuerno: 3 },
       nucleos: { 'igneo:comun': 4, 'gelido:comun': 2, 'vampirico:comun': 2 },
       recetas: ['igneo-raro'],
     },
 
     // Sustituye a las expediciones mientras no existan. Además enseña la siguiente receta.
     botin: {
-      materiales: { hierro: 4, roble: 3, glandula: 2, seda: 2, colmillo: 2, hueso: 2 },
+      materiales: { hierro: 4, roble: 3, colmillo: 2, hueso: 2, arana: 1, cuerno: 1 },
       nucleos: { 'igneo:comun': 2, 'gelido:comun': 2, 'vampirico:comun': 2 },
     },
   };

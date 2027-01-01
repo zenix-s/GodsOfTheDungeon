@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Prototipo de la forja</title>
-<meta name="claude:search" content="Prototipo jugable de una herrería para móvil, en español. Se juntan componentes con cantidades en la hoja, el mango y el núcleo de una espada, y lo que metes decide su daño y sus efectos. Las armas se mejoran o se desmontan, y los núcleos se fusionan con recetas. Taller ilustrado de ladrillo rojo con fuego y yunque. Juego de gestión y fabricación por componentes.">
+<meta name="claude:search" content="Prototipo jugable de una herrería para móvil, en español. Se juntan componentes con cantidades en la hoja, el mango y el núcleo de una espada, el rango del material decide qué efectos da y el tier del núcleo cuánta cantidad. Las armas se mejoran o se desmontan, y los núcleos se fusionan con recetas. Taller ilustrado de ladrillo rojo con fuego y yunque. Juego de gestión y fabricación por componentes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@600&display=swap">
 <link rel="stylesheet" href="estilo.css">
@@ -19,6 +19,7 @@
   <section data-panel="forja">
     <h2 class="titulo" id="nombre"></h2>
     <div class="resumen"><b id="dano"></b><ul class="efectos" id="efectos"></ul></div>
+    <p id="tier"></p>
     <div id="partes"></div>
     <p id="pista"></p>
     <div class="estante" id="estante"></div>
@@ -30,7 +31,7 @@
   </section>
   <section data-panel="nucleos" hidden>
     <h2 class="titulo">Fusionar núcleos</h2>
-    <p>Con la receta, varios núcleos iguales dan uno de mayor calidad.</p>
+    <p>Con la receta, varios núcleos iguales dan uno del tier siguiente. A más tier, más daño y más efecto en toda el arma.</p>
     <ul class="filas" id="listaRecetas"></ul>
   </section>
 </main>

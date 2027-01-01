@@ -23,23 +23,36 @@
   };
   const partirNucleo = clave => { const [tipo, calidad] = clave.split(':'); return { tipo, calidad }; };
 
+  // Adapta una partida guardada con la primera lista de materiales (glándula y seda son ahora el aguijón).
+  const ANTIGUOS = { glandula: 'arana', seda: 'arana' };
+  function adaptar(estado) {
+    const cambiar = cosas => Object.entries(cosas).reduce((r, [id, n]) => sumar(r, { [ANTIGUOS[id] || id]: n }), {});
+    const vacio = Object.fromEntries(Object.keys(C.materiales).map(id => [id, 0]));
+    return {
+      ...estado,
+      materiales: { ...vacio, ...cambiar(estado.materiales) },
+      armas: estado.armas.map(a => ({ ...a, hoja: cambiar(a.hoja), mango: cambiar(a.mango), gastado: cambiar(a.gastado) })),
+    };
+  }
+
   const estadoInicial = () => ({ ...structuredClone(C.inicial), armas: [], siguienteId: 1 });
 
-  // Admite un plano a medias, para poder enseñar el resultado mientras se eligen los componentes.
+  // El material y su cantidad dicen qué da cada parte; el tier del núcleo multiplica el total.
+  // Admite un plano a medias, para enseñar el resultado mientras se eligen los componentes.
   function calcular({ hoja, mango, nucleo }) {
-    const efectos = {};
-    const anadir = (nombre, n) => { if (nombre) efectos[nombre] = (efectos[nombre] || 0) + n; };
-    let dano = total(hoja) ? A.danoBase : 0;
-    for (const [id, n] of Object.entries(hoja)) { dano += C.materiales[id].dano * n; anadir(C.materiales[id].hoja, n); }
-    const principal = Object.entries(efectos).sort((a, b) => b[1] - a[1])[0];
+    const puntos = {};
+    const anadir = (dones, n = 1) => { for (const e of dones) puntos[e] = (puntos[e] || 0) + (A.fuerza * n) / dones.length; };
+    for (const [id, n] of Object.entries(hoja)) anadir(C.materiales[id].hoja, n);
+    const principal = Object.entries(puntos).filter(([e]) => C.apodos[e]).sort((a, b) => b[1] - a[1])[0];
     for (const [id, n] of Object.entries(mango)) anadir(C.materiales[id].mango, n);
-    let nombre = 'Espada' + (principal ? ' ' + C.apodos[principal[0]] : '');
+    let nombre = 'Espada' + (principal ? ' ' + C.apodos[principal[0]] : ''), factor = 1;
     if (nucleo) {
-      const { tipo, calidad } = partirNucleo(nucleo), q = C.calidades[calidad];
-      dano = Math.round(dano * q.factor);
-      anadir(C.nucleos[tipo].efecto, q.nivel);
+      const { tipo, calidad } = partirNucleo(nucleo);
+      factor = C.calidades[calidad].factor;
+      anadir([C.nucleos[tipo].efecto]);
       nombre += ' ' + C.nucleos[tipo].apellido;
     }
+    const { Daño: dano = 0, ...efectos } = Object.fromEntries(Object.entries(puntos).map(([e, v]) => [e, Math.round(v * factor)]));
     return { nombre, dano, efectos };
   }
 
@@ -131,6 +144,6 @@
     };
   }
 
-  Forja.reglas = { total, partirNucleo, estadoInicial, calcular, pega, forjar, costeMejora, conMejora, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, recibirBotin };
+  Forja.reglas = { total, partirNucleo, estadoInicial, adaptar, calcular, pega, forjar, costeMejora, conMejora, mejorar, recuperar, desmontar, puedeFusionar, fusionar, recetaPendiente, recibirBotin };
   if (typeof module !== 'undefined') module.exports = Forja.reglas;
 })(globalThis);

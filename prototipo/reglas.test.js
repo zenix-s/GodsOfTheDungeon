@@ -3,25 +3,33 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { contenido: C } = require('./contenido.js');
 const R = require('./reglas.js');
-const plano = { hoja: { hierro: 1, glandula: 2 }, mango: { seda: 1 }, nucleo: 'igneo:comun' };
+const plano = { hoja: { hierro: 1, arana: 2 }, mango: { roble: 1 }, nucleo: 'igneo:comun' };
 const conArma = () => R.forjar(R.estadoInicial(), plano);
 
-test('lo que se mete decide lo que sale', () => {
-  const a = R.calcular(plano);
-  assert.equal(a.nombre, 'Espada venenosa de fuego');
-  assert.equal(a.dano, 4 + 5 + 4);
-  assert.deepEqual(a.efectos, { Veneno: 2, Rapidez: 1, Fuego: 1 });
-  assert.equal(R.calcular({ ...plano, hoja: { seda: 2, glandula: 1 } }).nombre, 'Espada pegajosa de fuego');
+test('cada unidad reparte la misma fuerza entre los efectos de su material', () => {
+  const hoja = h => R.calcular({ hoja: h, mango: {}, nucleo: null });
+  assert.deepEqual(hoja({ hierro: 3 }), { nombre: 'Espada', dano: 30, efectos: {} });
+  assert.deepEqual(hoja({ arana: 3 }), { nombre: 'Espada venenosa', dano: 10, efectos: { Veneno: 10, Lentitud: 10 } });
+  assert.deepEqual(R.calcular(plano), { nombre: 'Espada venenosa de fuego', dano: 17, efectos: { Veneno: 7, Lentitud: 7, Aguante: 10, Fuego: 10 } });
 });
 
-test('el mismo material da cosas distintas en la hoja y en el mango', () => {
-  const { efectos } = R.calcular({ hoja: { seda: 1 }, mango: { seda: 1 }, nucleo: null });
-  assert.deepEqual(efectos, { Lentitud: 1, Rapidez: 1 });
+test('el tier del núcleo multiplica el daño y todos los efectos', () => {
+  const con = nucleo => R.calcular({ hoja: { arana: 3 }, mango: { roble: 1 }, nucleo });
+  assert.deepEqual(con('igneo:epico'), { nombre: 'Espada venenosa de fuego', dano: 30, efectos: { Veneno: 30, Lentitud: 30, Aguante: 30, Fuego: 30 } });
+  assert.equal(con('igneo:raro').dano, 20);
+});
+
+test('una partida con los materiales antiguos se conserva', () => {
+  const e = R.adaptar({ ...R.estadoInicial(), materiales: { hierro: 2, glandula: 3, seda: 1 }, armas: [{ id: 1, hoja: { glandula: 1, seda: 1 }, mango: { seda: 1 }, nucleo: 'igneo:raro', mejoras: 0, gastado: { glandula: 1, seda: 2 } }] });
+  assert.equal(e.materiales.arana, 4);
+  assert.equal(e.materiales.cuerno, 0);
+  assert.deepEqual(e.armas[0].hoja, { arana: 2 });
+  assert.equal(R.calcular(e.armas[0]).efectos.Veneno, 13);
 });
 
 test('forjar gasta componentes y núcleo sin tocar el estado anterior', () => {
   const antes = R.estadoInicial(), e = R.forjar(antes, plano);
-  assert.equal(e.materiales.glandula, antes.materiales.glandula - 2);
+  assert.equal(e.materiales.arana, antes.materiales.arana - 2);
   assert.equal(e.nucleos['igneo:comun'], 3);
   assert.equal(e.armas.length, 1);
   assert.deepEqual(antes, R.estadoInicial());
@@ -32,14 +40,14 @@ test('no se forja sin todas las partes, sin hueco o sin materiales', () => {
   assert.throws(() => R.forjar(e, { ...plano, mango: {} }));
   assert.throws(() => R.forjar(e, { ...plano, nucleo: null }));
   assert.throws(() => R.forjar(e, { ...plano, hoja: { hierro: 4 } }));
-  assert.equal(R.pega({ ...e, materiales: { hierro: 1, seda: 1, glandula: 1 } }, plano), 'Faltan materiales');
+  assert.equal(R.pega({ ...e, materiales: { hierro: 1, roble: 1, arana: 1 } }, plano), 'Faltan materiales');
 });
 
-test('cada mejora suma un nivel, cuesta más y hay un máximo', () => {
+test('cada mejora suma una unidad, cuesta más y hay un máximo', () => {
   let e = conArma();
   const habia = e.materiales.colmillo = 10;
   for (let i = 0; i < 3; i++) e = R.mejorar(e, 1, 'hoja', 'colmillo');
-  assert.equal(R.calcular(e.armas[0]).efectos.Sangrado, 3);
+  assert.equal(R.calcular(e.armas[0]).efectos.Sangrado, 15);
   assert.equal(e.materiales.colmillo, habia - 6);
   assert.throws(() => R.mejorar(e, 1, 'hoja', 'colmillo'));
 });
@@ -60,7 +68,8 @@ test('fusionar pide receta y núcleos suficientes', () => {
   assert.throws(() => R.fusionar({ ...e, nucleos: { 'gelido:comun': 9 } }, 'gelido-raro'), 'falta la receta');
 });
 
-test('los datos cuadran: cada efecto de hoja tiene apodo y cada receta existe', () => {
-  for (const m of Object.values(C.materiales)) assert.ok(!m.hoja || C.apodos[m.hoja]);
+test('los datos cuadran: el rango limita los efectos y cada receta existe', () => {
+  for (const m of Object.values(C.materiales)) for (const p of ['hoja', 'mango']) assert.equal(m[p].length, m.rango, m.nombre);
+  for (const m of Object.values(C.materiales)) assert.ok(m.hoja.includes('Daño'));
   for (const r of Object.values(C.recetas)) assert.ok(C.nucleos[r.nucleo] && C.calidades[r.de] && C.calidades[r.a]);
 });
