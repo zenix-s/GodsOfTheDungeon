@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://nw1328xxa58v"]
-
-[ext_resource type="Script" uid="uid://e3p0uyutamln" path="res://Core/Components/HealthComponent.cs" id="1_health"]
-
-[node name="HealthComponent" type="Node"]
-script = ExtResource("1_health")
-
-[node name="InvincibilityTimer" type="Timer" parent="."]
-one_shot = true
