@@ -20,7 +20,7 @@ Hay propuestas para las seis primeras y para las recetas en [fabricacion.md](fab
 11. **¿Cómo se consigue el primer ayudante?** El gacha queda para más adelante. Propuesta en [progresion.md](progresion.md): venciendo a algunos bosses.
 12. **¿Qué distingue a un boss de otro?** Propuesta en [dungeon.md](dungeon.md).
 13. **¿Se pierde algo al caer contra un boss?** Ver [dungeon.md](dungeon.md).
-14. **¿Cuánto se acumula con el juego cerrado?** Ver [dungeon.md](dungeon.md).
+14. **¿Cuánto se acumula con el juego cerrado, y cómo crecen los costes por zona?** Con 8 horas de farmeo sobran materiales. Ver [prototipo.md](prototipo.md).
 15. **¿Entra la tarjeta de encargo en la primera fase?** Ver [prototipo.md](prototipo.md).
 
 ## Sobre la progresión

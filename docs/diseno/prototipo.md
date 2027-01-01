@@ -33,6 +33,22 @@ La fase sale bien si:
 - Con perforar se vence bastante antes que a fuerza bruta, pero la fuerza bruta también acaba funcionando.
 - Después de ganar apetece forjar algo con los materiales nuevos.
 
+### Cómo ha quedado en el prototipo
+
+Hecho el 2027-01-01 en el PR 2. Son elecciones de Claude para poder probarlo, **sin confirmar por Sergio**.
+
+- **El combate no tiene azar.** La misma arma contra el mismo enemigo da siempre el mismo resultado.
+- **El blindaje frena más los golpes flojos:** daño × daño / (daño + blindaje). Restar una cantidad fija hacía inútil un poco de perforar.
+- **Gólem:** 1100 de vida, 300 de blindaje y 30 segundos de límite. Con núcleo de tier 2, tres huesos y un mango de bloqueo bastan sin mejoras. Con tres hierros hace falta llegar a +3.
+- **Cada victoria contra el boss enseña la siguiente receta de fusión**, también al repetirlo.
+- **Los núcleos de tier 1 caen al farmear:** 5 % por enemigo en la primera zona y 8 % en la segunda.
+
+Lo que enseñan las simulaciones:
+
+- Preparando hueso, el gólem cae en unos 6,5 minutos de mediana. Cumple el objetivo.
+- Usando solo hierro, a menudo no cae ni en 2 horas. **No cumple** la idea de que la fuerza bruta también acabe funcionando.
+- En 8 horas con el juego cerrado salen miles de materiales, y una espada cuesta 5. Los costes tendrán que crecer por zona, o perder un arma no dolerá.
+
 ## Propuesta: dos añadidos pequeños
 
 1. **Un botón que da materiales de prueba**, porque sin farmeo se agotan.
