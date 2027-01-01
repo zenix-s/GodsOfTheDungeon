@@ -36,4 +36,4 @@ Hay propuestas para las seis primeras y para las recetas en [fabricacion.md](fab
 
 22. **¿Para qué sirven las herramientas?** Podrían determinar qué materiales se pueden recoger.
 23. **¿Qué pasa al vencer al último boss?** El juego puede terminar, seguir con zonas infinitas o permitir reiniciar con ventajas, como hacen muchos juegos incrementales.
-24. **¿Se quiere ganar dinero con él?** Decide si el gacha se paga jugando o con dinero real, y con ello las esperas y la economía. Ver [ayudantes.md](ayudantes.md).
+24. **¿Será gratis o de pago único?** Las dos opciones respetan la regla de no vender poder ni tiempo. No corre prisa.

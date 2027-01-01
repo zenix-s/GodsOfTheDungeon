@@ -12,6 +12,7 @@ Llevas una herrería. Con lo que fabricas te equipas y farmeas materiales sin pa
 - Es de **gestión**, no de acción: el jugador no mueve a un personaje dentro de la dungeon (2026-12-25).
 - Es un **idle incremental**: el farmeo es continuo y el jugador decide dónde (2027-01-01).
 - El centro del juego es la **herrería** (2026-12-25).
+- **Sin pay to win ni pay to fast**: no se vende poder ni tiempo. El gacha funciona solo con cosas del juego (2027-01-01).
 - El objetivo es **explorar y conquistar una dungeon** (2026-12-26).
 
 ## Propuesta: la frase que guía el diseño

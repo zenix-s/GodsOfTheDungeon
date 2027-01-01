@@ -6,6 +6,7 @@ Farmean en zonas secundarias mientras el personaje principal avanza. Lo que hace
 
 - Cada ayudante es **especialista** en algo.
 - Cada ayudante tiene una **rareza**.
+- El gacha, cuando llegue, funciona **al 100 % con cosas del juego**. Nada de pay to win ni pay to fast.
 
 ## Aplazado: gacha y fusión (2027-01-01)
 
@@ -38,19 +39,10 @@ Para fusionar, los tres deben tener la misma rareza y especialidad. El resultado
 
 Minerales, bestias y núcleos. Cada una da más cantidad de ese tipo de material. Con tres basta para que importe a quién se manda.
 
-## Propuesta: un gacha que se paga jugando
+## Propuesta: cómo se consiguen las tiradas
 
-Las tiradas se consiguen venciendo bosses y farmeando, sin dinero real. Las probabilidades se ven en pantalla, y tras cierto número de tiradas sale seguro uno raro o mejor.
+- Cada boss vencido por primera vez da una tirada, y el farmeo da fragmentos para conseguir más.
+- Las probabilidades se ven en pantalla.
+- Tras cierto número de tiradas sale seguro uno raro o mejor, para que una mala racha no frene a nadie.
 
-| Modelo | A favor | En contra |
-|---|---|---|
-| **Solo con recursos del juego** | Mantiene la sorpresa sin sus problemas; el equilibrio se hace pensando en divertir | No da ingresos |
-| **Con dinero real** | Es un modelo de ingresos conocido | Condiciona todo el equilibrio, trae obligaciones y sube la edad recomendada |
-
-Si se vendiera por dinero real, a fecha de 2027-01-01 habría que contar con esto:
-
-- Google Play exige mostrar las probabilidades antes de la compra, y Apple tiene una norma similar ([Fenwick](https://fenwick.com/insights/publications/google-play-now-requires-disclosure-of-loot-box-odds)).
-- PEGI clasifica para mayores de 16 años los juegos digitales con compra de objetos aleatorios ([Vandal](https://vandal.elespanol.com/noticia/2026293024/los-juegos-digitales-con-cajas-de-botin-seran-para-mayores-de-16-anos-en-la-calificacion-pegi/)). Las noticias consultadas no aclaran si afecta a un gacha que no se paga.
-- En España ha habido borradores de ley, sin texto definitivo en octubre de 2026 ([Qué!](https://www.que.es/2026/10/20/pegi-loot-boxes-16-anos/)).
-
-Conviene volver a comprobarlo antes de publicar.
+Como no se vende nada, las tiradas se pueden equilibrar pensando solo en que sea divertido. No hace falta crear escasez ni esperas artificiales.
